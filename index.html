@@ -392,15 +392,6 @@ ul.sb-list li .pt{
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
   color:var(--text-3);padding:26px 10px;text-align:center;margin:0;
 }
-.fair-badge{
-  margin-top:8px;
-  padding:5px 8px;
-  background:#23281e;
-  border:1px solid var(--border-dark);
-  font:400 11.5px/1.35 Consolas,monospace,Tahoma;
-  color:var(--text-3);
-}
-.fair-badge b{color:var(--rad)}
 
 /* cs16.css Progress Bar */
 .cs-progress-wrap{margin-top:10px;display:flex;align-items:center;gap:8px}
@@ -791,8 +782,7 @@ ul.sb-list li .pt{
     <section class="cs-window sub-window">
       <h2><span>Takımlar</span> <span class="count" id="teamMode">fy_snow</span></h2>
       <hr class="cs-hr">
-      <div id="out"><p class="empty">En az 2 oyuncu ekle veya sabit ekibi yükle, sonra kurayı çek.</p></div>
-      <div id="fairBadge" class="fair-badge" hidden></div>
+      <div id="out"><p class="empty">En az 2 oyuncu ekle, sonra kurayı çek.</p></div>
       <div class="cs-progress-wrap" id="progWrap" hidden>
         <div class="cs-progress-bar"><div class="bars" id="progBars"></div></div>
         <span class="cs-progress-lbl" id="progLbl">0%</span>
@@ -806,7 +796,7 @@ ul.sb-list li .pt{
 
       <hr class="cs-hr" style="margin-top:16px">
       <button type="button" class="cs-btn wheel-toggle" id="wheelToggle" aria-expanded="false">
-        <span>Harita Çarkı (İsteğe Bağlı)</span>
+        <span>Harita Çarkı</span>
         <span class="wt-right" id="wheelToggleHint">Aç ▾</span>
       </button>
       <div class="wheel-panel" id="wheelPanel" hidden>
@@ -892,7 +882,7 @@ var MAP_POOLS={
 var WHEEL_COLORS=['#3c4b34','#53634a','#2f3a29','#5c5230','#354653','#4c5942','#463b2b','#304237','#58654d','#3f4a3c'];
 
 var players=[],rounds=[],savedCrew=[],timers=[],cur=null,done=true;
-var last='',lastDrawMeta=null,sel=-1,soundOn=true,actx=null,lastBill=null;
+var last='',sel=-1,soundOn=true,actx=null,lastBill=null;
 var rt=null,ct=null,ut=null,dt=null,dtAt=0,delIdx=-1,delTimer=null,delMatchTimer=null,delMatchIdx=-1,crewDelTimer=null;
 var billCfg={k:4,kManual:false,amtStr:'',roundStep:0};
 var mapCfg={current:'fy_snow',cat:'nobomb',noRepeat:false,used:[]};
@@ -1218,11 +1208,10 @@ function setProgress(pct,showBar){
 function resetBoard(){
   clearTimers();
   if(dt){clearTimeout(dt);dt=null;dtAt=0}
-  cur=null;done=true;lastDrawMeta=null;
+  cur=null;done=true;
   $('res').hidden=true;
-  $('fairBadge').hidden=true;
   setProgress(0,false);
-  $('out').innerHTML='<p class="empty">En az 2 oyuncu ekle veya sabit ekibi yükle, sonra kurayı çek.</p>';
+  $('out').innerHTML='<p class="empty">En az 2 oyuncu ekle, sonra kurayı çek.</p>';
   $('draw').textContent='Kurayı çek';
 }
 
@@ -1263,8 +1252,8 @@ function renderCrewBar(){
     html+='<button type="button" class="cs-btn ghost crew-btn" id="saveCrewBtn"'+(players.length<2?' disabled':'')+'>Güncelle</button>';
     html+='<button type="button" class="cs-btn ghost crew-btn del" id="delCrewBtn" title="Sabit ekibi sil">×</button>';
   }else{
-    html+='<span class="crew-lbl">Genelde aynı ekiple mi oynuyorsunuz?</span>';
-    html+='<button type="button" class="cs-btn crew-btn" id="saveCrewBtn"'+(players.length<2?' disabled':'')+'>Sabit Ekip Kaydet</button>';
+    html+='<span class="crew-lbl">Sabit ekip</span>';
+    html+='<button type="button" class="cs-btn crew-btn" id="saveCrewBtn"'+(players.length<2?' disabled':'')+'>Kaydet</button>';
   }
   bar.innerHTML=html;
   var lb=$('loadCrewBtn');
@@ -1319,14 +1308,14 @@ function renderAwards(order){
     items.push('<div class="award-item"><span class="aw-k">En Uzun Seri</span><span class="aw-v">'+esc(aw.topStreak.n)+'</span> <span class="aw-s">('+aw.topStreak.maxW+'G üst üste)</span></div>');
   }
   if(aw.bestDuo){
-    items.push('<div class="award-item"><span class="aw-k">Rüya İkili</span><span class="aw-v">'+esc(aw.bestDuo.names)+'</span> <span class="aw-s">('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)</span></div>');
+    items.push('<div class="award-item"><span class="aw-k">En İyi İkili</span><span class="aw-v">'+esc(aw.bestDuo.names)+'</span> <span class="aw-s">('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)</span></div>');
   }
   if(aw.worstDuo){
-    items.push('<div class="award-item"><span class="aw-k">Kara Kedi İkilisi</span><span class="aw-v">'+esc(aw.worstDuo.names)+'</span> <span class="aw-s">('+aw.worstDuo.l+'/'+aw.worstDuo.o+'M)</span></div>');
+    items.push('<div class="award-item"><span class="aw-k">En Şanssız İkili</span><span class="aw-v">'+esc(aw.worstDuo.names)+'</span> <span class="aw-s">('+aw.worstDuo.l+'/'+aw.worstDuo.o+'M)</span></div>');
   }
   if(!items.length){box.hidden=true;box.innerHTML='';return}
   box.hidden=false;
-  box.innerHTML='<div class="awards-title">Gecenin Ödülleri</div><div class="awards-grid">'+items.join('')+'</div>';
+  box.innerHTML='<div class="awards-title">İstatistikler</div><div class="awards-grid">'+items.join('')+'</div>';
 }
 
 function render(){
@@ -1584,16 +1573,6 @@ function scoreMatchFast(T,CT,ctx){
   return pen;
 }
 
-function summarizeDrawFairness(T,CT,ctx){
-  if(!ctx.histCount)return null;
-  var repPairs=0,streakHits=0,i,j;
-  for(i=0;i<T.length;i++)for(j=i+1;j<T.length;j++)if(ctx.pc[pk(T[i],T[j])])repPairs++;
-  for(i=0;i<CT.length;i++)for(j=i+1;j<CT.length;j++)if(ctx.pc[pk(CT[i],CT[j])])repPairs++;
-  for(i=0;i<T.length;i++)if(ctx.streak[T[i]]==='T')streakHits++;
-  for(i=0;i<CT.length;i++)if(ctx.streak[CT[i]]==='CT')streakHits++;
-  return{repPairs:repPairs,streakHits:streakHits};
-}
-
 function findOptimalSplit(names,ctx,avoidKey){
   var n=names.length,half=Math.floor(n/2),bv=1e12,best=null,ties=0;
   var histKey=ctx.lastHistKey;
@@ -1664,17 +1643,9 @@ function draw(){
   last=key(best[0],best[1]);
   cur={T:best[0],CT:best[1],map:mapCfg.current};
   done=false;
-  lastDrawMeta=summarizeDrawFairness(cur.T,cur.CT,ctx);
   show(false);
   save();
   render();
-}
-
-function renderFairBadge(){
-  var fb=$('fairBadge');
-  if(!cur||!lastDrawMeta){fb.hidden=true;return}
-  fb.hidden=false;
-  fb.innerHTML='Adil Kura • Öncekiyle çakışan ikili: <b>'+lastDrawMeta.repPairs+'</b> • Üst üste 3. taraf: <b>'+lastDrawMeta.streakHits+'</b>';
 }
 
 function finishReveal(){
@@ -1727,9 +1698,8 @@ function show(instant){
   $('res').hidden=false;
   $('wT').disabled=done;
   $('wCT').disabled=done;
-  $('info').textContent=(!done&&players.length%2)?'Oyuncu sayısı tek, eksik takım dengesi gözetildi.':'';
+  $('info').textContent=(!done&&players.length%2)?'Oyuncu sayısı tek, bir takım bir kişi fazla.':'';
   $('draw').textContent='Tekrar çek';
-  renderFairBadge();
 }
 
 function win(s){
@@ -1776,12 +1746,11 @@ $('undo').onclick=function(){
     cur={T:r.T.slice(),CT:r.CT.slice(),map:r.map||mapCfg.current};
     done=false;
     last=key(cur.T,cur.CT);
-    lastDrawMeta=null;
     show(true);
   }
   if(lastBill){if(rounds.length)computeBill(false);else{lastBill=null;$('billOut').innerHTML=''}}
   save();render();
-  $('info').textContent='Son maç geri alındı; takımlar ekranda, doğru kazananı işaretleyebilirsin.';
+  $('info').textContent='Son maç geri alındı.';
   logRadio('[SV_RESTART]','mp_restartgame 1');
 };
 
@@ -1794,7 +1763,7 @@ $('reset').onclick=function(){
   resetBoard();
   try{localStorage.removeItem('cs-rounds');localStorage.removeItem('cs-cur')}catch(e){}
   save();render();renderWheelUI();
-  $('billOut').innerHTML='';$('info').textContent='Puanlar ve maç geçmişi sıfırlandı (sabit ekip ve kadro korundu).';$('shareMsg').textContent='';
+  $('billOut').innerHTML='';$('info').textContent='Puanlar ve maç geçmişi sıfırlandı.';$('shareMsg').textContent='';
   logRadio('[SV_RESTART]','mp_restartgame 1 (0-0)');
 };
 
@@ -2070,7 +2039,7 @@ function computeBill(playSound){
   if(amt>0){
     html+='<div class="bill-summary"><span class="bs-tot">Toplam: '+fmtTL(amt)+'</span><span class="bs-sub">'+k+' Pay • 1 Tam Pay = '+fmtTL(amt/k)+'</span></div>';
   }else{
-    html+='<div class="bill-no-amt">Tutar girilmedi. Yukarıdaki <b>Toplam Tutar (₺)</b> kutusuna toplam hesabı yazınca kişi başı TL tutarı anında görünür.</div>';
+    html+='<div class="bill-no-amt">Kişi başı TL için tutar girin.</div>';
   }
 
   if(fullList.length){
@@ -2089,7 +2058,7 @@ function computeBill(playSound){
   if(splitList.length){
     html+='<div class="bill-group">';
     html+='<div class="bill-ghead split"><span>Eşit Puanla Pay Bölüşenler ('+splitList.length+' kişi)</span><span class="g-sub">Kişi başı '+splitNum+'/'+splitDen+' pay'+(amt?' • '+fmtTL(splitFinalTL):'')+'</span></div>';
-    html+='<p class="bill-note">'+cut+' puanda '+splitList.length+' kişi eşit olduğu için kalan '+rem+' tam payı aralarında eşit bölüştü (her biri toplam hesabın '+fmtPct(splitRatio)+'’ini öder).</p>';
+    html+='<p class="bill-note">'+cut+' puanda eşit — kalan '+rem+' pay '+splitList.length+' kişi arasında bölüşüldü.</p>';
     html+='<div class="bill-rows">';
     splitList.forEach(function(x){
       html+='<div class="brow split-row">'+
@@ -2196,7 +2165,7 @@ function buildSummary(){
   if(aw){
     if(aw.leaders.length)lines.push('*Gecenin Lideri:* '+aw.leaders.join(', ')+' ('+aw.topPts+'p)');
     if(aw.topStreak)lines.push('*En Uzun Seri:* '+aw.topStreak.n+' ('+aw.topStreak.maxW+'G üst üste)');
-    if(aw.bestDuo)lines.push('*Rüya İkili:* '+aw.bestDuo.names+' ('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)');
+    if(aw.bestDuo)lines.push('*En İyi İkili:* '+aw.bestDuo.names+' ('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)');
   }else if(order.length&&order[0].p>0){
     var leaders=order.filter(function(o){return o.p===order[0].p}).map(function(o){return o.n});
     lines.push('*Gecenin Lideri:* '+leaders.join(', ')+' ('+order[0].p+'p)');
@@ -2232,8 +2201,8 @@ function buildScoreboardCanvas(){
       awardsList.push({k:'GECENİN LİDERİ',v:ldrTxt,s:aw.topPts+'p'});
     }
     if(aw.topStreak)awardsList.push({k:'EN UZUN SERİ',v:aw.topStreak.n,s:aw.topStreak.maxW+'G üst üste'});
-    if(aw.bestDuo)awardsList.push({k:'RÜYA İKİLİ',v:aw.bestDuo.names,s:aw.bestDuo.g+'/'+aw.bestDuo.o+'G'});
-    if(aw.worstDuo)awardsList.push({k:'KARA KEDİ İKİLİSİ',v:aw.worstDuo.names,s:aw.worstDuo.l+'/'+aw.worstDuo.o+'M'});
+    if(aw.bestDuo)awardsList.push({k:'EN İYİ İKİLİ',v:aw.bestDuo.names,s:aw.bestDuo.g+'/'+aw.bestDuo.o+'G'});
+    if(aw.worstDuo)awardsList.push({k:'EN ŞANSSIZ İKİLİ',v:aw.worstDuo.names,s:aw.worstDuo.l+'/'+aw.worstDuo.o+'M'});
   }
   var billItems=[];
   if(lastBill){
@@ -2349,7 +2318,7 @@ function buildScoreboardCanvas(){
   /* Awards Section */
   if(awardsList.length){
     ctx.textAlign='left';ctx.font='bold 22px Tahoma,sans-serif';ctx.fillStyle='#c4b550';
-    ctx.fillText('GECENİN ÖDÜLLERİ',pad,y+14);
+    ctx.fillText('İSTATİSTİKLER',pad,y+14);
     y+=34;
     var boxW=(W-pad*2-16)/2;
     awardsList.forEach(function(item,idx){
