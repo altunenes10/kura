@@ -1,10 +1,17 @@
-const CACHE_NAME = 'cs16-kura-v1';
+const CACHE_NAME = 'cs16-kura-v2';
 const CORE_ASSETS = [
   './',
+  './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './bombpl.wav.mp3',
+  './ctwin.wav.mp3',
+  './gogogo.wav.mp3',
+  './locknload.wav.mp3',
+  './negative.wav.mp3',
+  './terwin.wav.mp3'
 ];
 
 self.addEventListener('install', function (event) {
@@ -12,7 +19,13 @@ self.addEventListener('install', function (event) {
     caches.open(CACHE_NAME).then(function (cache) {
       return Promise.all(
         CORE_ASSETS.map(function (url) {
-          return cache.add(url).catch(function () {});
+          return fetch(new Request(url, { cache: 'reload' }))
+            .then(function (res) {
+              if (res && res.status === 200) {
+                return cache.put(url, res);
+              }
+            })
+            .catch(function () {});
         })
       );
     }).then(function () {
@@ -43,15 +56,27 @@ self.addEventListener('fetch', function (event) {
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') > -1) {
     event.respondWith(
       fetch(req).then(function (res) {
-        if (res && res.ok) {
+        if (res && res.status === 200 && res.type === 'basic') {
           var copy = res.clone();
-          caches.open(CACHE_NAME).then(function (c) { c.put(req, copy); });
+          caches.open(CACHE_NAME).then(function (c) {
+            c.put(req, copy).catch(function () {});
+          });
         }
         return res;
       }).catch(function () {
         return caches.match(req).then(function (m) {
-          return m || caches.match('./');
+          return m || caches.match('./') || caches.match('./index.html');
         });
+      })
+    );
+    return;
+  }
+
+  /* Range isteklerinde (ör. audio HTTP 206) Cache API'ye 206 yazmayı engelle */
+  if (req.headers.has('range')) {
+    event.respondWith(
+      fetch(req).catch(function () {
+        return caches.match(url.pathname, { ignoreSearch: true }) || caches.match(req);
       })
     );
     return;
@@ -60,9 +85,11 @@ self.addEventListener('fetch', function (event) {
   event.respondWith(
     caches.match(req).then(function (cached) {
       var net = fetch(req).then(function (res) {
-        if (res && res.ok) {
+        if (res && res.status === 200 && res.type === 'basic') {
           var copy = res.clone();
-          caches.open(CACHE_NAME).then(function (c) { c.put(req, copy); });
+          caches.open(CACHE_NAME).then(function (c) {
+            c.put(req, copy).catch(function () {});
+          });
         }
         return res;
       }).catch(function () { return cached; });

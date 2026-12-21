@@ -1,11 +1,11 @@
 {
   "name": "Counter-Strike 1.6 — Salı Operasyonu",
   "short_name": "CS 1.6 Kura",
-  "description": "Salı akşamı CS 1.6 fy_snow 4v4 takım kurası ve hesap bölüşüm aracı.",
+  "description": "Salı akşamı CS 1.6 takım kurası, harita çarkı, seri-skor tablosu ve hesap bölüşüm aracı.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#292c21",
   "theme_color": "#4a5942",
   "lang": "tr",
@@ -14,13 +14,25 @@
       "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

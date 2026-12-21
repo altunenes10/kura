@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23292c21'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c4b550' stroke-width='2.2'/%3E%3Cpath d='M16 3v7M16 22v7M3 16h7M22 16h7' stroke='%239ce06c' stroke-width='2.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23ffae42'/%3E%3C/svg%3E">
 <style>
-/* cs16.samke.me (cs16.css) VGUI Design System + Salı Operasyonu */
+/* cs16.samke.me (cs16.css) VGUI Design System + Salı Operasyonu v2 */
 :root{
   --bg:#4a5942;
   --secondary-bg:#3e4637;
@@ -38,14 +38,14 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark;-webkit-text-size-adjust:100%;overflow-x:clip}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 p,h1,h2,h3{overflow-wrap:break-word;margin:0}
 input,button{font:inherit}
 
 /* cs16.css Scrollbars */
-::-webkit-scrollbar{width:18px;height:18px}
+::-webkit-scrollbar{width:14px;height:14px}
 ::-webkit-scrollbar-track{background-color:var(--scrollbar-track);border:1px solid var(--border-dark);border-left:0}
 ::-webkit-scrollbar-thumb{background-color:var(--bg);border:1px solid;border-color:var(--border-light) var(--border-dark) var(--border-dark) var(--border-light)}
 ::-webkit-scrollbar-corner{background-color:var(--scrollbar-track)}
@@ -56,9 +56,10 @@ body{
   color:var(--text);
   font:400 14.5px/1.45 Tahoma,Verdana,system-ui,sans-serif;
   min-height:100vh;
+  overflow-x:clip;
   -webkit-tap-highlight-color:transparent;
 }
-main{max-width:960px;margin:0 auto;padding:18px 14px 44px}
+main{max-width:980px;margin:0 auto;padding:16px 12px 44px;width:100%}
 
 /* VGUI Dialog / Window Frame */
 .cs-window{
@@ -66,10 +67,12 @@ main{max-width:960px;margin:0 auto;padding:18px 14px 44px}
   border:1px solid;
   border-color:var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
   box-shadow:0 0 0 1px rgba(0,0,0,.55),5px 5px 0 rgba(0,0,0,.42);
-  padding:8px 10px 12px;
+  padding:9px 10px 12px;
   min-width:0;
+  max-width:100%;
 }
 .cs-window+.cs-window{margin-top:14px}
+.sub-window{box-shadow:none}
 
 .cs-titlebar{
   display:flex;
@@ -86,7 +89,7 @@ main{max-width:960px;margin:0 auto;padding:18px 14px 44px}
 }
 h1{
   color:#fff;
-  font-size:clamp(15.5px,3.6vw,22px);
+  font-size:clamp(15px,3.6vw,21px);
   font-weight:700;
   letter-spacing:.04em;
   text-transform:uppercase;
@@ -97,13 +100,14 @@ h1{
   background:var(--secondary-bg);
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
-  padding:2px 8px;
+  padding:3px 9px;
   font:700 12px/1.2 Consolas,monospace,Tahoma;
   color:var(--rad);
+  cursor:pointer;
 }
 .map-badge b{color:var(--accent)}
+.map-badge:hover{border-color:var(--accent);color:#fff}
 
-/* cs16.css Hr */
 .cs-hr{
   border:0;
   border-top:1px solid var(--border-dark);
@@ -116,8 +120,8 @@ h1{
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
   padding:6px 10px;
-  margin-bottom:14px;
-  font:700 12.5px/1.35 Consolas,monospace,Tahoma;
+  margin-bottom:12px;
+  font:700 12px/1.35 Consolas,monospace,Tahoma;
   color:var(--rad);
   display:flex;
   align-items:center;
@@ -127,31 +131,33 @@ h1{
 }
 .hud-radio .tag{color:var(--accent);flex-shrink:0}
 
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
-@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr);gap:14px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}}
 
 h2{
   color:var(--accent);
-  font:700 14px/1.2 Tahoma,system-ui,sans-serif;
+  font:700 13.5px/1.2 Tahoma,system-ui,sans-serif;
   letter-spacing:.05em;
   text-transform:uppercase;
   margin:0 0 10px;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
+  flex-wrap:wrap;
 }
-.count{color:var(--text-3);font-size:12.5px;font-weight:400;text-transform:none;letter-spacing:0}
+.count{color:var(--text-3);font-size:12px;font-weight:400;text-transform:none;letter-spacing:0}
 
-/* cs16.css Buttons (touch-action: manipulation removes mobile tap delay) */
+/* cs16.css Buttons */
 .cs-btn,button{
   background-color:var(--bg);
   color:#fff;
-  padding:7px 12px 6px;
-  font:700 13.5px/1.2 Tahoma,system-ui,sans-serif;
+  padding:7px 11px 6px;
+  font:700 13px/1.2 Tahoma,system-ui,sans-serif;
   border:1px solid;
   border-color:var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
   border-radius:0;
   cursor:pointer;
   user-select:none;
   touch-action:manipulation;
+  min-width:0;
 }
 .cs-btn:hover:not(:disabled),button:hover:not(:disabled){color:var(--accent)}
 .cs-btn:active:not(:disabled),button:active:not(:disabled){
@@ -166,9 +172,10 @@ h2{
   opacity:1;
 }
 button.ghost{font-weight:400;color:var(--secondary-text)}
-.snd-btn{font-size:12px;padding:6px 10px}
+button.danger{color:var(--bad);border-color:var(--bad)}
+.snd-btn{font-size:12px;padding:6px 9px}
 .title-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.inst-btn{font-size:12px;padding:6px 10px;color:var(--accent)}
+.inst-btn{font-size:12px;padding:6px 9px;color:var(--accent)}
 
 /* cs16.css Inputs */
 .cs-input,input{
@@ -180,51 +187,160 @@ button.ghost{font-weight:400;color:var(--secondary-text)}
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
   color:#fff;
   border-radius:0;
+  min-width:0;
 }
 .cs-input::selection,input::selection{background-color:var(--secondary-accent);color:#fff}
 input::placeholder{color:var(--text-3)}
 input:focus-visible{outline:1px solid var(--accent);outline-offset:0}
 .add{display:flex;gap:6px}
-input[type=text]{flex:1;min-width:0}
-input[type=number]{width:66px;text-align:center;font-weight:700}
+.add input[type=text]{flex:1;min-width:0}
 
-/* Scoreboard List */
-ul{
-  list-style:none;margin:10px 0 0;padding:0;
+/* Fixed Crew Bar (Sabit Ekip) */
+.crew-bar{
+  margin-top:8px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  padding:6px 7px;
+  background:rgba(0,0,0,.15);
+  border:1px solid var(--border-dark);
+}
+.crew-bar .crew-lbl{
+  font-size:11.5px;
+  color:var(--text-3);
+  margin-right:auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.crew-bar .crew-lbl b{color:var(--accent)}
+.crew-btn{font-size:12px;padding:5px 9px;min-height:32px}
+.crew-btn.load{color:var(--rad)}
+.crew-btn.del{padding:4px 8px;color:var(--text-3)}
+
+/* Scoreboard Table List */
+.sb-wrap{
+  margin-top:10px;
   background:var(--secondary-bg);
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
 }
-ul:empty{display:none}
-li{display:flex;align-items:center;gap:8px;padding:6px 9px;border-bottom:1px solid var(--border-dark)}
-li:nth-child(even){background:rgba(0,0,0,.1)}
-li:hover{background:rgba(196,181,80,.09)}
-li:last-child{border-bottom:0}
-li .rk{color:var(--text-3);font:700 12px/1 Consolas,monospace;min-width:22px}
-li.top .rk{color:var(--accent)}
-li .n{flex:1;overflow-wrap:anywhere;color:#fff;font-weight:700}
-li .w{color:var(--text-3);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
-.x{padding:3px 9px;min-width:30px;min-height:30px;background:transparent;color:var(--text-3);font-size:17px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center}
+.sb-head{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) 22px 22px 22px 30px 30px;
+  align-items:center;
+  gap:4px;
+  padding:5px 7px;
+  background:#2c3326;
+  border-bottom:1px solid var(--border-dark);
+  font:700 11px/1 Consolas,monospace,Tahoma;
+  color:var(--accent);
+  text-transform:uppercase;
+}
+.sb-head span:nth-child(n+3){text-align:right}
+ul.sb-list{list-style:none;margin:0;padding:0;background:transparent;border:0}
+ul.sb-list li{
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) 22px 22px 22px 30px 30px;
+  align-items:center;
+  gap:4px;
+  padding:6px 7px;
+  border-bottom:1px solid var(--border-dark);
+}
+ul.sb-list li:nth-child(even){background:rgba(0,0,0,.1)}
+ul.sb-list li:hover{background:rgba(196,181,80,.09)}
+ul.sb-list li:last-child{border-bottom:0}
+ul.sb-list li .rk{color:var(--text-3);font:700 12px/1 Consolas,monospace}
+ul.sb-list li.top .rk{color:var(--accent)}
+ul.sb-list li .n-wrap{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+ul.sb-list li .n{overflow-wrap:anywhere;color:#fff;font-weight:700;font-size:13.5px}
+.stk{
+  display:inline-flex;align-items:center;
+  padding:1px 4px;
+  font:700 10.5px/1.2 Consolas,monospace;
+  border:1px solid var(--border-dark);
+  white-space:nowrap;
+}
+.stk.hot{background:#293c23;color:var(--rad);border-color:#5b8f42}
+.stk.cold{background:#3e2424;color:var(--bad);border-color:#8a4545}
+ul.sb-list li .stat{
+  text-align:right;
+  font:400 12px/1 Consolas,monospace;
+  color:var(--text-3);
+  font-variant-numeric:tabular-nums;
+}
+ul.sb-list li .stat.g{color:var(--rad);font-weight:700}
+ul.sb-list li .stat.m{color:#e09a9a}
+ul.sb-list li .pt{
+  color:var(--accent);
+  font-weight:700;
+  font-size:15px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.x{
+  padding:2px 0;
+  width:28px;height:28px;
+  background:transparent;
+  color:var(--text-3);
+  font-size:16px;
+  border:1px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  justify-self:end;
+}
 .x:hover:not(:disabled){color:var(--bad);border-color:var(--border-light)}
+.x.confirm{background:#4f2222;color:#fff;border-color:var(--bad);font-size:12px;font-weight:700}
+
+/* Night Awards Strip */
+.awards-box{
+  margin-top:12px;
+  background:var(--secondary-bg);
+  border:1px solid;
+  border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  padding:8px 9px;
+}
+.awards-title{
+  font:700 11.5px/1.2 Tahoma,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--accent);
+  margin-bottom:7px;
+}
+.awards-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:6px;
+}
+@media(max-width:440px){.awards-grid{grid-template-columns:minmax(0,1fr)}}
+.award-item{
+  background:rgba(0,0,0,.16);
+  border:1px solid var(--border-dark);
+  padding:6px 8px;
+  font-size:12px;
+  line-height:1.35;
+}
+.award-item .aw-k{display:block;color:var(--text-3);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.award-item .aw-v{color:#fff;font-weight:700}
+.award-item .aw-s{color:var(--accent);font-weight:400;font-size:11.5px}
 
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:stretch}
 .actions .go{flex:1;font-size:15px;padding:11px 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 
 /* Teams Box */
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:440px){.teams{grid-template-columns:1fr}}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;cursor:pointer}
+@media(max-width:420px){.teams{grid-template-columns:minmax(0,1fr)}}
 .team{
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
   border-top:3px solid var(--c);
   background:var(--secondary-bg);
   padding:10px;
-  min-height:164px;
+  min-height:156px;
+  min-width:0;
 }
 .team.t{--c:var(--t)}.team.ct{--c:var(--ct)}
 .team h3{
-  font-size:14px;margin:0 0 8px;padding-bottom:5px;
+  font-size:13.5px;margin:0 0 8px;padding-bottom:5px;
   border-bottom:1px solid var(--border-dark);
   color:var(--c);text-transform:uppercase;letter-spacing:.04em;
   display:flex;justify-content:space-between;align-items:center;
@@ -237,8 +353,9 @@ li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-al
   color:#fff;animation:in .2s both;
   display:flex;align-items:center;gap:6px;
   will-change:transform,opacity;
+  overflow-wrap:anywhere;
 }
-.team div.p::before{content:'▸';color:var(--c);font-size:11px}
+.team div.p::before{content:'▸';color:var(--c);font-size:11px;flex-shrink:0}
 .team div.p:last-child{border-bottom:0}
 @keyframes in{from{opacity:0;transform:translate3d(-8px,0,0)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.team div.p{animation:none}}
@@ -246,8 +363,17 @@ li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-al
   background:var(--secondary-bg);
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
-  color:var(--text-3);padding:30px 10px;text-align:center;margin:0;
+  color:var(--text-3);padding:26px 10px;text-align:center;margin:0;
 }
+.fair-badge{
+  margin-top:8px;
+  padding:5px 8px;
+  background:#23281e;
+  border:1px solid var(--border-dark);
+  font:400 11.5px/1.35 Consolas,monospace,Tahoma;
+  color:var(--text-3);
+}
+.fair-badge b{color:var(--rad)}
 
 /* cs16.css Progress Bar */
 .cs-progress-wrap{margin-top:10px;display:flex;align-items:center;gap:8px}
@@ -263,67 +389,328 @@ li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-al
   background-size:11px 12px;
   transition:width .14s linear;
 }
-.cs-progress-lbl{font:700 11.5px/1 Consolas,monospace;color:var(--accent);min-width:44px;text-align:right}
+.cs-progress-lbl{font:700 11.5px/1 Consolas,monospace;color:var(--accent);min-width:42px;text-align:right}
 
-.win{flex:1 1 150px;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center}
+.win{flex:1 1 130px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
 .win.t{color:var(--t);background:#3d3526}
 .win.ct{color:var(--ct);background:#283644}
 .win.t:hover:not(:disabled){background:#4a3f2d;color:#ffd089}
 .win.ct:hover:not(:disabled){background:#314355;color:#a8d6ff}
 .win.t:disabled,.win.ct:disabled{color:var(--disabled-text);background:var(--bg)}
 
+/* Optional Map Wheel Section */
+.wheel-toggle{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 11px;
+  background:var(--secondary-bg);
+  color:var(--accent);
+  font-size:13px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+.wheel-toggle .wt-right{font-size:12px;color:var(--rad);font-weight:400;text-transform:none;font-family:Consolas,monospace}
+.wheel-panel{margin-top:10px}
+.wheel-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px}
+.wtab{padding:8px 8px;font-size:12.5px;background:var(--secondary-bg);color:var(--text-3)}
+.wtab.on{background:var(--bg);color:var(--accent);border-color:var(--accent)}
+.wheel-stage{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:10px 6px;
+  background:#23281e;
+  border:1px solid;
+  border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+}
+.wheel-canvas-wrap{
+  position:relative;
+  width:min(286px,100%);
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.wheel-canvas-wrap canvas{width:100%;height:100%;display:block}
+.wheel-pointer{
+  position:absolute;
+  top:-4px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:11px solid transparent;
+  border-right:11px solid transparent;
+  border-top:20px solid var(--accent);
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.85));
+  z-index:2;
+}
+.wheel-result{
+  font:700 13.5px/1.3 Consolas,monospace,Tahoma;
+  color:var(--rad);
+  text-align:center;
+  min-height:20px;
+}
+.wheel-result b{color:var(--accent)}
+.wheel-controls{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+}
+.wheel-spin-btn{flex:1 1 160px;max-width:260px;min-height:44px;color:var(--accent);font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.wheel-opts{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+  margin-top:8px;
+  font-size:12px;
+  color:var(--text-3);
+}
+.wheel-chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.wheel-chk input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.map-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:9px;
+}
+.mchip{
+  font:700 11.5px/1.2 Consolas,monospace;
+  padding:5px 8px;
+  background:var(--secondary-bg);
+  color:var(--text);
+  min-height:32px;
+}
+.mchip.active{border-color:var(--accent);color:var(--accent);background:#2d3426}
+.mchip.used{opacity:.55;text-decoration:line-through}
+
+/* Match History & Editor */
 .games-wrap{display:flex;flex-wrap:wrap;gap:6px}
-.g{padding:6px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;min-height:34px}
-.g .dot{width:7px;height:7px;display:inline-block;background:var(--text-3)}
+.g{padding:6px 9px;font-size:12px;display:inline-flex;align-items:center;gap:5px;min-height:34px}
+.g .dot{width:7px;height:7px;display:inline-block;background:var(--text-3);flex-shrink:0}
 .g.wt .dot{background:var(--t)}
 .g.wct .dot{background:var(--ct)}
 .g.on{color:var(--accent);border-color:var(--accent);background:var(--secondary-bg)}
+.g .gmap{color:var(--text-3);font:400 10.5px/1 Consolas,monospace}
 
-.detail,.payers{
+.detail{
   background:var(--secondary-bg);
   border:1px solid;
   border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
-  padding:9px 11px;margin-top:10px;
+  padding:9px 10px;
+  margin-top:10px;
 }
-.dl{margin:4px 0}.dl.t b{color:var(--t)}.dl.ct b{color:var(--ct)}
+.detail-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  font:700 12px/1.2 Consolas,monospace;color:var(--accent);
+  padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--border-dark);
+}
+.dl{margin:4px 0;font-size:13.5px}.dl.t b{color:var(--t)}.dl.ct b{color:var(--ct)}
+.detail-actions{
+  display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;padding-top:8px;
+  border-top:1px solid var(--border-dark);
+}
+.detail-actions .cs-btn{font-size:12px;padding:6px 9px;flex:1 1 120px}
 .hint{color:var(--text-3);font-size:13px;margin:8px 0 0}
 
-/* Bill & Split Display */
-.bill-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.bill-field{display:inline-flex;align-items:center;gap:6px}
-.bill-field label{font-size:13.5px;color:var(--secondary-text);white-space:nowrap}
-.bill-amt{width:104px!important;text-align:right}
-.payers{font-size:14.5px;line-height:1.55}
-.pay-line{margin:5px 0}
-.pay-line.full b{color:var(--bad)}
-.pay-line.split b{color:var(--t)}
-.pay-badge{
-  display:inline-block;padding:2px 6px;margin-right:6px;
-  font:700 11.5px/1.3 Consolas,monospace;
-  background:#23281e;border:1px solid var(--border-dark);color:var(--accent);
+/* Bill & Split Overhaul (Mobile-First, Zero Overflow) */
+.bill-form{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+  gap:8px;
+  align-items:stretch;
 }
+.bill-box{
+  background:rgba(0,0,0,.15);
+  border:1px solid var(--border-dark);
+  padding:7px 8px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.bill-box label{
+  font-size:12px;
+  color:var(--text-3);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.stepper{
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr) 38px;
+  gap:4px;
+  align-items:stretch;
+}
+.stepper button{padding:0;font-size:18px;line-height:1;min-height:38px}
+.stepper input{width:100%;text-align:center;font-weight:700;font-size:16px;padding:6px 4px}
+.amt-wrap{display:flex;align-items:center;gap:0;width:100%;min-width:0}
+.amt-wrap input{width:100%;flex:1;font-weight:700;font-size:16px;padding:7px 8px;text-align:right}
+.amt-cur{
+  padding:7px 9px;
+  background:#23281e;
+  border:1px solid;
+  border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  border-left:0;
+  color:var(--accent);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.25;
+}
+.round-bar{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  background:rgba(0,0,0,.12);
+  border:1px solid var(--border-dark);
+  padding:6px 8px;
+}
+.round-bar .rlbl{font-size:12px;color:var(--text-3);margin-right:auto}
+.rpill{font-size:12px;padding:5px 9px;min-height:32px;background:var(--secondary-bg);color:var(--text-3)}
+.rpill.on{border-color:var(--accent);color:var(--accent);background:var(--bg)}
+.bill-cta-row{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+  gap:8px;
+}
+#pay{min-height:44px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase;font-size:14px}
 
-.share-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--border-dark);align-items:center}
+/* Crystal-Clear Bill Result Cards */
+.bill-card{
+  margin-top:12px;
+  background:var(--secondary-bg);
+  border:1px solid;
+  border-color:var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  padding:10px;
+}
+.bill-summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:7px 9px;
+  background:#23281e;
+  border:1px solid var(--border-dark);
+  margin-bottom:9px;
+  font:700 13px/1.35 Consolas,monospace,Tahoma;
+}
+.bill-summary .bs-tot{color:var(--accent);font-size:14.5px}
+.bill-summary .bs-sub{color:var(--text-3);font-weight:400;font-size:12px}
+.bill-no-amt{
+  padding:7px 9px;
+  margin-bottom:9px;
+  background:#3b321e;
+  border:1px solid var(--t);
+  color:#ffd58a;
+  font-size:12.5px;
+}
+.bill-group{margin-bottom:9px}
+.bill-group:last-of-type{margin-bottom:0}
+.bill-ghead{
+  font:700 12px/1.3 Tahoma,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:5px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.bill-ghead.full{color:var(--bad)}
+.bill-ghead.split{color:var(--t)}
+.bill-ghead .g-sub{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text-3);font-size:12px}
+.bill-note{font-size:12px;color:var(--text-3);margin:0 0 6px;line-height:1.4}
+.bill-rows{
+  border:1px solid var(--border-dark);
+  background:rgba(0,0,0,.16);
+}
+.brow{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:8px;
+  padding:7px 9px;
+  border-bottom:1px solid var(--border-dark);
+}
+.brow:last-child{border-bottom:0}
+.brow-left{min-width:0}
+.brow-name{font-weight:700;color:#fff;font-size:14px}
+.brow-meta{font-size:11.5px;color:var(--text-3)}
+.brow-right{text-align:right;white-space:nowrap}
+.brow-tl{
+  display:block;
+  font:700 16px/1.15 Consolas,monospace,Tahoma;
+  color:var(--accent);
+}
+.brow.full-row .brow-tl{color:#ff9494}
+.brow.split-row .brow-tl{color:var(--t)}
+.brow-pct{font:400 11.5px/1.2 Consolas,monospace;color:var(--text-3)}
+.bill-check{
+  margin-top:9px;
+  padding-top:7px;
+  border-top:1px solid var(--border-dark);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font:700 12.5px/1.3 Consolas,monospace;
+  color:var(--rad);
+}
+.bill-check .bc-diff{color:var(--t);font-weight:400;font-size:11.5px}
+
+/* Share Bar */
+.share-bar{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid var(--border-dark);
+}
 .wp-btn{background:#2d4a34;color:#93f3a9}
 .wp-btn:hover:not(:disabled){background:#36593f;color:#c0ffd0}
+.png-btn{background:#2d3d4a;color:#9cd4ff}
+.png-btn:hover:not(:disabled){background:#364b5c;color:#c7e7ff}
 .copy-btn{background:var(--secondary-bg)}
-.copy-status{font-size:12.5px;color:var(--rad)}
+.copy-status{grid-column:1 / -1;font-size:12.5px;color:var(--rad);min-height:0}
+.copy-status:empty{display:none}
 
-/* Mobile Ergonomics & Zero iOS Auto-Zoom */
+/* Mobile Ergonomics (360px - 720px Priority) */
 @media(max-width:720px){
-  main{padding:10px 8px 34px}
+  main{padding:8px 7px 32px}
   .cs-window{padding:8px 8px 11px;box-shadow:0 0 0 1px rgba(0,0,0,.55),3px 3px 0 rgba(0,0,0,.38)}
   .cs-window+.cs-window{margin-top:10px}
   .cs-input,input{font-size:16px;padding:8px 9px}
-  .cs-btn,button{min-height:40px;padding:8px 12px}
-  .x{min-width:36px;min-height:36px;padding:4px 8px}
-  .snd-btn{min-height:34px;padding:5px 9px}
-  .actions .go{min-height:46px;font-size:15.5px}
-  .bill-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .bill-field{justify-content:space-between;background:rgba(0,0,0,.1);padding:4px 6px;border:1px solid var(--border-dark)}
-  #pay{grid-column:1 / -1;min-height:44px}
-  .share-bar .cs-btn{flex:1 1 140px;min-height:44px}
-  .copy-status{flex-basis:100%}
+  .cs-btn,button{min-height:40px;padding:8px 10px}
+  .crew-btn,.rpill,.mchip,.g{min-height:36px}
+  .x{min-width:30px;min-height:30px;width:30px;height:30px;padding:0}
+  .snd-btn,.inst-btn{min-height:34px;padding:5px 9px}
+  .actions .go{min-height:48px;font-size:15.5px}
+  .bill-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  .bill-cta-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  #pay{grid-column:1 / -1;min-height:46px}
+  .share-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  #wpBtn{grid-column:1 / -1;min-height:44px}
+  #pngBtn,#copyBtn{min-height:44px}
+}
+@media(max-width:390px){
+  .bill-form{grid-template-columns:minmax(0,1fr)}
+  .sb-head,ul.sb-list li{grid-template-columns:20px minmax(0,1fr) 20px 20px 20px 28px 28px;gap:3px;padding:6px 5px}
 }
 </style>
 </head>
@@ -334,7 +721,7 @@ li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-al
     <div class="wrapper">
       <div class="cs-icon" aria-hidden="true"></div>
       <h1>COUNTER-STRIKE 1.6 — SALI OPERASYONU</h1>
-      <span class="map-badge" title="Sabit harita">MAP: <b>fy_snow</b></span>
+      <button type="button" class="map-badge" id="mapBadge" title="Harita çarkını aç / kapat">MAP: <b id="mapBadgeName">fy_snow</b></button>
     </div>
     <div class="title-actions">
       <button type="button" class="cs-btn inst-btn" id="installBtn" hidden>Ana Ekrana Ekle</button>
@@ -345,58 +732,175 @@ li .pt{color:var(--accent);font-weight:700;font-size:16px;min-width:28px;text-al
   <div class="hud-radio" id="radioLog" aria-live="polite"><span class="tag">[fy_snow]</span><span>Sunucu hazır.</span></div>
 
   <div class="grid">
-    <section class="cs-window" style="box-shadow:none">
+    <section class="cs-window sub-window">
       <h2><span>Puan durumu</span> <span class="count" id="count"></span></h2>
       <hr class="cs-hr">
-      <div class="add"><input type="text" class="cs-input" id="name" placeholder="Oyuncu adı (virgülle çoklu)..." maxlength="120" autocomplete="off" aria-label="Oyuncu adı"><button type="button" class="cs-btn" id="addBtn">Ekle</button></div>
-      <ul id="list"></ul>
-      <h2 style="margin-top:18px"><span>Oynanan maçlar</span> <span class="count" id="scoreSum"></span></h2>
+      <div class="add">
+        <input type="text" class="cs-input" id="name" placeholder="Oyuncu adı (virgülle çoklu)..." maxlength="160" autocomplete="off" aria-label="Oyuncu adı">
+        <button type="button" class="cs-btn" id="addBtn">Ekle</button>
+      </div>
+      <div class="crew-bar" id="crewBar"></div>
+
+      <div class="sb-wrap" id="sbWrap" hidden>
+        <div class="sb-head" aria-hidden="true">
+          <span>#</span><span>Oyuncu</span><span title="Oynanan">O</span><span title="Galibiyet">G</span><span title="Mağlubiyet">M</span><span title="Puan">P</span><span></span>
+        </div>
+        <ul id="list" class="sb-list"></ul>
+      </div>
+
+      <div id="awardsBox" class="awards-box" hidden></div>
+
+      <h2 style="margin-top:16px"><span>Oynanan maçlar</span> <span class="count" id="scoreSum"></span></h2>
       <hr class="cs-hr">
-      <div id="games" class="games-wrap"></div><div id="detail"></div>
+      <div id="games" class="games-wrap"></div>
+      <div id="detail"></div>
       <div class="actions"><button type="button" class="cs-btn ghost" id="clear">Listeyi temizle</button></div>
     </section>
 
-    <section class="cs-window" style="box-shadow:none">
-      <h2><span>Takımlar</span> <span class="count" id="teamMode">fy_snow • 4v4</span></h2>
+    <section class="cs-window sub-window">
+      <h2><span>Takımlar</span> <span class="count" id="teamMode">fy_snow</span></h2>
       <hr class="cs-hr">
-      <div id="out"><p class="empty">En az 2 oyuncu ekle, sonra kurayı çek.</p></div>
+      <div id="out"><p class="empty">En az 2 oyuncu ekle veya sabit ekibi yükle, sonra kurayı çek.</p></div>
+      <div id="fairBadge" class="fair-badge" hidden></div>
       <div class="cs-progress-wrap" id="progWrap" hidden>
         <div class="cs-progress-bar"><div class="bars" id="progBars"></div></div>
         <span class="cs-progress-lbl" id="progLbl">0%</span>
       </div>
-      <div class="actions" id="res" hidden><button type="button" class="cs-btn win t" id="wT">Terörist kazandı +3</button><button type="button" class="cs-btn win ct" id="wCT">Anti-Terör kazandı +3</button></div>
+      <div class="actions" id="res" hidden>
+        <button type="button" class="cs-btn win t" id="wT">Terörist kazandı +3</button>
+        <button type="button" class="cs-btn win ct" id="wCT">Anti-Terör kazandı +3</button>
+      </div>
       <div class="actions"><button type="button" class="cs-btn go" id="draw">Kurayı çek</button></div>
       <p class="hint" id="info" role="status"></p>
+
+      <hr class="cs-hr" style="margin-top:16px">
+      <button type="button" class="cs-btn wheel-toggle" id="wheelToggle" aria-expanded="false">
+        <span>Harita Çarkı (İsteğe Bağlı)</span>
+        <span class="wt-right" id="wheelToggleHint">Aç ▾</span>
+      </button>
+      <div class="wheel-panel" id="wheelPanel" hidden>
+        <div class="wheel-tabs">
+          <button type="button" class="cs-btn wtab on" id="tabNoBomb" data-cat="nobomb">Bombasız (10)</button>
+          <button type="button" class="cs-btn wtab" id="tabClassic" data-cat="classic">Diğer Haritalar (5)</button>
+        </div>
+        <div class="wheel-stage">
+          <div class="wheel-canvas-wrap">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheelCanvas" width="560" height="560"></canvas>
+          </div>
+          <div class="wheel-result" id="wheelResult">Aktif harita: <b>fy_snow</b></div>
+          <div class="wheel-controls">
+            <button type="button" class="cs-btn wheel-spin-btn" id="spinBtn">Çarkı Çevir</button>
+            <button type="button" class="cs-btn ghost" id="resetMapBtn" title="Varsayılan fy_snow haritasına dön">fy_snow</button>
+          </div>
+        </div>
+        <div class="wheel-opts">
+          <label class="wheel-chk"><input type="checkbox" id="noRepeatMap"> Çıkan haritayı tekrar çekme</label>
+          <button type="button" class="cs-btn ghost crew-btn" id="clearUsedMaps" hidden>Turu sıfırla</button>
+        </div>
+        <div class="map-chips" id="mapChips"></div>
+      </div>
     </section>
   </div>
 </div>
 
-<section class="cs-window">
+<section class="cs-window" id="billSection">
   <h2><span>Hesap kimden?</span> <span class="count" id="rc"></span></h2>
   <hr class="cs-hr">
-  <div class="bill-row">
-    <div class="bill-field"><label for="k">Ödeyecek kişi</label><input type="number" class="cs-input" id="k" min="1" max="20" value="4" inputmode="numeric"></div>
-    <div class="bill-field"><label for="billAmt">Tutar (₺)</label><input type="number" class="cs-input bill-amt" id="billAmt" min="0" step="any" placeholder="Tutar" inputmode="decimal" aria-label="Toplam hesap tutarı TL"></div>
-    <button type="button" class="cs-btn" id="pay">Hesabı kes</button>
-    <button type="button" class="cs-btn ghost" id="undo">Son maçı geri al</button>
-    <button type="button" class="cs-btn ghost" id="reset">Geceyi sıfırla</button>
+  <div class="bill-form">
+    <div class="bill-box">
+      <label for="k">Ödeyecek kişi</label>
+      <div class="stepper">
+        <button type="button" class="cs-btn" id="kMinus" aria-label="Ödeyecek kişiyi azalt">−</button>
+        <input type="text" class="cs-input" id="k" value="4" inputmode="numeric" aria-label="Ödeyecek kişi sayısı">
+        <button type="button" class="cs-btn" id="kPlus" aria-label="Ödeyecek kişiyi artır">+</button>
+      </div>
+    </div>
+    <div class="bill-box">
+      <label for="billAmt">Toplam Tutar</label>
+      <div class="amt-wrap">
+        <input type="text" class="cs-input" id="billAmt" placeholder="örn: 1.600" inputmode="decimal" autocomplete="off" aria-label="Toplam hesap tutarı TL">
+        <span class="amt-cur" aria-hidden="true">₺</span>
+      </div>
+    </div>
+    <div class="round-bar">
+      <span class="rlbl">Yuvarlama:</span>
+      <button type="button" class="cs-btn rpill on" data-round="0">Tam</button>
+      <button type="button" class="cs-btn rpill" data-round="5">5 ₺</button>
+      <button type="button" class="cs-btn rpill" data-round="10">10 ₺</button>
+    </div>
+    <div class="bill-cta-row">
+      <button type="button" class="cs-btn" id="pay">Hesabı kes</button>
+      <button type="button" class="cs-btn ghost" id="undo">Son maçı geri al</button>
+      <button type="button" class="cs-btn ghost" id="reset">Geceyi sıfırla</button>
+    </div>
   </div>
+
   <div id="billOut" role="status"></div>
+
   <div class="share-bar">
     <button type="button" class="cs-btn wp-btn" id="wpBtn">WhatsApp’ta Paylaş</button>
+    <button type="button" class="cs-btn png-btn" id="pngBtn">Skor Kartı (PNG)</button>
     <button type="button" class="cs-btn ghost copy-btn" id="copyBtn">Özeti Kopyala</button>
     <span class="copy-status" id="shareMsg" role="status"></span>
   </div>
 </section>
 </main>
+
 <script>
 (function(){
-var players=[],rounds=[],last='',timers=[],cur=null,done=true,rt=null,ct=null,dt=null,dtAt=0,sel=-1,soundOn=true,actx=null,lastBill=null;
+var MAP_POOLS={
+  nobomb:[
+    'fy_snow','fy_iceworld','fy_pool_day','fy_buzzkill','fy_iceworld2k',
+    'aim_map','aim_headshot','aim_ak-colt','awp_india','aim_crazyjump'
+  ],
+  classic:[
+    'cs_assault','de_dust2','de_inferno','de_nuke','cs_italy'
+  ]
+};
+var WHEEL_COLORS=['#3c4b34','#53634a','#2f3a29','#5c5230','#354653','#4c5942','#463b2b','#304237','#58654d','#3f4a3c'];
+
+var players=[],rounds=[],savedCrew=[],timers=[],cur=null,done=true;
+var last='',lastDrawMeta=null,sel=-1,soundOn=true,actx=null,lastBill=null;
+var rt=null,ct=null,ut=null,dt=null,dtAt=0,delIdx=-1,delTimer=null,delMatchTimer=null,delMatchIdx=-1,crewDelTimer=null;
+var billCfg={k:4,kManual:false,amtStr:'',roundStep:0};
+var mapCfg={current:'fy_snow',cat:'nobomb',noRepeat:false,used:[]};
+var wheelOpen=false,wheelAngle=0,wheelSpinning=false,wheelRaf=null;
+
 var WARN_MSG='Önceki maç için kazanan işaretlenmedi! Yine de çekmek için tekrar bas.';
 var $=function(i){return document.getElementById(i)};
+
+function normName(s){return String(s||'').replace(/\s+/g,' ').trim().slice(0,24)}
+function trKey(s){return String(s||'').toLocaleLowerCase('tr-TR')}
+
+/* Kalıcı Depolama Yüklemesi */
 try{
-  var s=JSON.parse(localStorage.getItem('cs-players2')||'[]');if(Array.isArray(s))players=s.filter(function(p){return p&&typeof p.n==='string'}).slice(0,20).map(function(p){return{n:p.n}});
-  var r=JSON.parse(localStorage.getItem('cs-rounds')||'[]');if(Array.isArray(r))rounds=r.filter(function(x){return x&&Array.isArray(x.w)});
+  var s=JSON.parse(localStorage.getItem('cs-players2')||'[]');
+  if(Array.isArray(s))players=s.filter(function(p){return p&&typeof p.n==='string'&&normName(p.n)}).slice(0,20).map(function(p){return{n:normName(p.n)}});
+  var r=JSON.parse(localStorage.getItem('cs-rounds')||'[]');
+  if(Array.isArray(r))rounds=r.filter(function(x){return x&&Array.isArray(x.w)});
+  var cr=JSON.parse(localStorage.getItem('cs-crew')||'[]');
+  if(Array.isArray(cr))savedCrew=cr.filter(function(x){return typeof x==='string'&&normName(x)}).slice(0,20).map(normName);
+  var c=JSON.parse(localStorage.getItem('cs-cur')||'null');
+  if(c&&Array.isArray(c.T)&&Array.isArray(c.CT)&&c.T.length&&c.CT.length){
+    cur={T:c.T,CT:c.CT,map:c.map||'fy_snow'};
+    done=!!c.done;
+    last=key(cur.T,cur.CT);
+  }
+  var bc=JSON.parse(localStorage.getItem('cs-bill-cfg')||'null');
+  if(bc&&typeof bc==='object'){
+    if(typeof bc.k==='number'&&bc.k>=1&&bc.k<=20)billCfg.k=bc.k;
+    billCfg.kManual=!!bc.kManual;
+    if(typeof bc.amtStr==='string')billCfg.amtStr=bc.amtStr;
+    if(bc.roundStep===0||bc.roundStep===5||bc.roundStep===10)billCfg.roundStep=bc.roundStep;
+  }
+  var mc=JSON.parse(localStorage.getItem('cs-map-cfg')||'null');
+  if(mc&&typeof mc==='object'){
+    if(typeof mc.current==='string'&&mc.current.trim())mapCfg.current=mc.current.trim();
+    if(mc.cat==='nobomb'||mc.cat==='classic')mapCfg.cat=mc.cat;
+    mapCfg.noRepeat=!!mc.noRepeat;
+    if(Array.isArray(mc.used))mapCfg.used=mc.used.filter(function(x){return typeof x==='string'});
+  }
   if(localStorage.getItem('cs-snd')==='0')soundOn=false;
 }catch(e){}
 
@@ -439,23 +943,23 @@ function tone(freq,dur,delay,wave,vol,endFreq){
   o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+dur);
 }
 
-/* GitHub Deponuzdaki Gerçek Ses Dosyası Oynatıcı */
+/* Gerçek CS 1.6 Telsiz Ses Oynatıcı (Kalıcı susturma bug'ı giderildi) */
 var resolvedAudio={},audioPool={};
 function playRadioFile(baseName){
   if(!soundOn)return;
   var cached=resolvedAudio[baseName];
-  if(cached==='none')return;
   var urls=cached?[cached]:[baseName+'.wav.mp3',baseName+'.mp3',baseName+'.wav'];
   function tryIdx(idx){
-    if(idx>=urls.length){resolvedAudio[baseName]='none';return}
+    if(idx>=urls.length)return;
     var url=urls[idx],a=audioPool[url];
     if(!a){a=new Audio(url);a.preload='auto';audioPool[url]=a}
     try{a.currentTime=0}catch(e){}
     a.volume=0.95;
     var p=a.play();
     if(p&&typeof p.then==='function'){
-      p.then(function(){resolvedAudio[baseName]=url}).catch(function(){
+      p.then(function(){resolvedAudio[baseName]=url}).catch(function(err){
         delete audioPool[url];
+        if(err&&err.name==='NotAllowedError')return;
         tryIdx(idx+1);
       });
     }
@@ -470,8 +974,8 @@ function sfx(type){
       noiseBurst(0.018,0,2400,4,0.22);
       tone(1450,0.018,0,'square',0.06,420);
     }else if(type==='tick'){
-      noiseBurst(0.024,0,3400,3.5,0.24);
-      tone(2100,0.02,0,'triangle',0.08,850);
+      noiseBurst(0.022,0,3400,3.5,0.20);
+      tone(2100,0.018,0,'triangle',0.07,850);
     }else if(type==='cock'){
       noiseBurst(0.055,0,2800,2.2,0.32);
       tone(580,0.045,0,'sawtooth',0.09,220);
@@ -512,7 +1016,7 @@ function sfx(type){
 
 function updateSndBtn(){
   var b=$('sndBtn');
-  b.textContent=soundOn?'TELSİZ & SES: AÇIK':'TELSİZ & SES: KAPALI';
+  b.textContent=soundOn?'SES: AÇIK':'SES: KAPALI';
   b.setAttribute('aria-pressed',String(soundOn));
 }
 updateSndBtn();
@@ -524,15 +1028,155 @@ $('sndBtn').onclick=function(){
   else logRadio('[AUDIO]','voice_enable 0');
 };
 
-function save(){try{localStorage.setItem('cs-players2',JSON.stringify(players));localStorage.setItem('cs-rounds',JSON.stringify(rounds))}catch(e){}}
-function buildWinsMap(){
-  var m={};
-  for(var i=0;i<rounds.length;i++){
-    var w=rounds[i].w;
-    for(var j=0;j<w.length;j++)m[w[j]]=(m[w[j]]||0)+1;
-  }
-  return m;
+function save(){
+  try{
+    localStorage.setItem('cs-players2',JSON.stringify(players));
+    localStorage.setItem('cs-rounds',JSON.stringify(rounds));
+    localStorage.setItem('cs-crew',JSON.stringify(savedCrew));
+    localStorage.setItem('cs-cur',cur?JSON.stringify({T:cur.T,CT:cur.CT,done:done,map:cur.map||mapCfg.current}):'null');
+    localStorage.setItem('cs-bill-cfg',JSON.stringify(billCfg));
+    localStorage.setItem('cs-map-cfg',JSON.stringify(mapCfg));
+  }catch(e){}
 }
+
+/* Türkçe Tutar Ayrıştırıcı (1.600 / 1.250,50 / 1250.50 / 1,600 ₺ tam destek) */
+function parseTL(raw){
+  if(raw===null||raw===undefined)return 0;
+  var s=String(raw).replace(/[₺\s]/g,'').replace(/tl/gi,'').trim();
+  if(!s)return 0;
+  s=s.replace(/[^0-9.,]/g,'');
+  if(!s)return 0;
+  var hasDot=s.indexOf('.')>-1,hasComma=s.indexOf(',')>-1;
+  if(hasDot&&hasComma){
+    if(s.lastIndexOf(',')>s.lastIndexOf('.')){
+      s=s.replace(/\./g,'').replace(',','.');
+    }else{
+      s=s.replace(/,/g,'');
+    }
+  }else if(hasComma){
+    var cParts=s.split(',');
+    if(cParts.length===2&&cParts[1].length>0&&cParts[1].length<=2){
+      s=cParts[0]+'.'+cParts[1];
+    }else{
+      s=s.replace(/,/g,'');
+    }
+  }else if(hasDot){
+    var dParts=s.split('.');
+    if(dParts.length===2&&dParts[1].length>0&&dParts[1].length<=2){
+      s=dParts[0]+'.'+dParts[1];
+    }else if(dParts.every(function(p,idx){return idx===0?p.length>=1:p.length===3})){
+      s=s.replace(/\./g,'');
+    }else{
+      var lastP=dParts.pop();
+      s=dParts.join('')+'.'+lastP;
+    }
+  }
+  var v=parseFloat(s);
+  return(!isNaN(v)&&isFinite(v)&&v>0)?v:0;
+}
+
+/* İstatistik, Seri ve Gecenin Ödülleri Hesabı */
+function buildPlayerStats(){
+  var map={};
+  function ensure(n){
+    if(!map[n])map[n]={o:0,g:0,m:0,stk:0,maxW:0,maxL:0,curW:0,curL:0};
+    return map[n];
+  }
+  for(var i=0;i<rounds.length;i++){
+    var r=rounds[i];
+    var wSet={};
+    for(var wi=0;wi<r.w.length;wi++)wSet[r.w[wi]]=1;
+    var participants=[];
+    if(Array.isArray(r.T)&&Array.isArray(r.CT)){
+      participants=r.T.concat(r.CT);
+    }else{
+      participants=r.w.slice();
+    }
+    var seen={};
+    for(var j=0;j<participants.length;j++){
+      var nm=participants[j];
+      if(seen[nm])continue;seen[nm]=1;
+      var st=ensure(nm);
+      st.o++;
+      if(wSet[nm]){
+        st.g++;st.curW++;st.curL=0;
+        if(st.curW>st.maxW)st.maxW=st.curW;
+        st.stk=st.curW;
+      }else{
+        st.m++;st.curL++;st.curW=0;
+        if(st.curL>st.maxL)st.maxL=st.curL;
+        st.stk=-st.curL;
+      }
+    }
+  }
+  return map;
+}
+
+function sortedPlayers(){
+  var sm=buildPlayerStats();
+  var arr=players.map(function(p,i){
+    var st=sm[p.n]||{o:0,g:0,m:0,stk:0,maxW:0,maxL:0};
+    var wr=st.o?st.g/st.o:0;
+    return{i:i,n:p.n,o:st.o,w:st.g,m:st.m,p:st.g*3,wr:wr,stk:st.stk,maxW:st.maxW,maxL:st.maxL};
+  }).sort(function(a,b){
+    return b.p-a.p||b.wr-a.wr||a.m-b.m||a.i-b.i;
+  });
+  for(var idx=0;idx<arr.length;idx++){
+    if(idx>0&&arr[idx].p===arr[idx-1].p&&arr[idx].m===arr[idx-1].m){
+      arr[idx].rank=arr[idx-1].rank;
+    }else{
+      arr[idx].rank=idx+1;
+    }
+  }
+  return arr;
+}
+
+function computeNightAwards(order){
+  if(rounds.length<2||!order.length)return null;
+  var activeSet={};
+  players.forEach(function(p){activeSet[p.n]=1});
+  var pairStats={};
+  for(var i=0;i<rounds.length;i++){
+    var r=rounds[i];
+    if(!Array.isArray(r.T)||!Array.isArray(r.CT))continue;
+    var teams=[{arr:r.T,won:r.s==='T'},{arr:r.CT,won:r.s==='CT'}];
+    for(var ti=0;ti<2;ti++){
+      var tm=teams[ti].arr,won=teams[ti].won;
+      for(var a=0;a<tm.length;a++){
+        for(var b=a+1;b<tm.length;b++){
+          if(!activeSet[tm[a]]||!activeSet[tm[b]])continue;
+          var k=pk(tm[a],tm[b]);
+          if(!pairStats[k])pairStats[k]={a:tm[a],b:tm[b],o:0,g:0};
+          pairStats[k].o++;
+          if(won)pairStats[k].g++;
+        }
+      }
+    }
+  }
+  var bestDuo=null,worstDuo=null;
+  Object.keys(pairStats).forEach(function(k){
+    var ps=pairStats[k];
+    if(ps.o<2)return;
+    var rate=ps.g/ps.o;
+    if(!bestDuo||rate>bestDuo.rate||(rate===bestDuo.rate&&ps.g>bestDuo.g)){
+      bestDuo={names:ps.a+' + '+ps.b,g:ps.g,o:ps.o,rate:rate};
+    }
+    var lossRate=(ps.o-ps.g)/ps.o;
+    if(!worstDuo||lossRate>worstDuo.lossRate||(lossRate===worstDuo.lossRate&&(ps.o-ps.g)>(worstDuo.o-worstDuo.g))){
+      worstDuo={names:ps.a+' + '+ps.b,l:ps.o-ps.g,o:ps.o,lossRate:lossRate};
+    }
+  });
+  var topStreak=null;
+  order.forEach(function(o){
+    if(o.maxW>=2&&(!topStreak||o.maxW>topStreak.maxW)){
+      topStreak=o;
+    }
+  });
+  var topPts=order[0].p;
+  var leaders=topPts>0?order.filter(function(o){return o.p===topPts}).map(function(o){return o.n}):[];
+  return{leaders:leaders,topPts:topPts,topStreak:topStreak,bestDuo:bestDuo&&bestDuo.g>0?bestDuo:null,worstDuo:worstDuo&&worstDuo.l>0?worstDuo:null};
+}
+
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function clearTimers(){for(var i=0;i<timers.length;i++)clearTimeout(timers[i]);timers=[]}
 function setProgress(pct,showBar){
@@ -543,31 +1187,153 @@ function setProgress(pct,showBar){
 function resetBoard(){
   clearTimers();
   if(dt){clearTimeout(dt);dt=null;dtAt=0}
-  cur=null;done=true;
+  cur=null;done=true;lastDrawMeta=null;
   $('res').hidden=true;
+  $('fairBadge').hidden=true;
   setProgress(0,false);
-  $('out').innerHTML='<p class="empty">En az 2 oyuncu ekle, sonra kurayı çek.</p>';
+  $('out').innerHTML='<p class="empty">En az 2 oyuncu ekle veya sabit ekibi yükle, sonra kurayı çek.</p>';
   $('draw').textContent='Kurayı çek';
 }
-function sortedPlayers(){
-  var wm=buildWinsMap();
-  return players.map(function(p,i){var w=wm[p.n]||0;return{i:i,n:p.n,w:w,p:w*3}}).sort(function(a,b){return b.p-a.p||a.i-b.i});
+
+function getModeText(){
+  var m=(cur&&!done&&cur.map)?cur.map:mapCfg.current;
+  if(cur)return m+' • '+cur.T.length+'v'+cur.CT.length;
+  if(players.length>=2){
+    var h=Math.floor(players.length/2);
+    return m+' • '+h+'v'+(players.length-h);
+  }
+  return m;
+}
+
+function syncSmartK(){
+  if(!billCfg.kManual&&players.length>=2){
+    billCfg.k=Math.max(1,Math.floor(players.length/2));
+  }
+  if(players.length>=1&&billCfg.k>players.length){
+    billCfg.k=players.length;
+  }
+  $('k').value=billCfg.k;
+}
+
+function renderCrewBar(){
+  var bar=$('crewBar');
+  var hasCrew=savedCrew.length>0;
+  var curSet={};
+  players.forEach(function(p){curSet[trKey(p.n)]=1});
+  var missing=savedCrew.filter(function(n){return !curSet[trKey(n)]});
+  var html='';
+  if(hasCrew){
+    html+='<span class="crew-lbl">Sabit ekip: <b>'+savedCrew.length+' kişi</b></span>';
+    if(missing.length){
+      html+='<button type="button" class="cs-btn crew-btn load" id="loadCrewBtn">Ekibi Yükle ('+missing.length+')</button>';
+    }else{
+      html+='<button type="button" class="cs-btn ghost crew-btn" disabled>Ekip Yüklü ✓</button>';
+    }
+    html+='<button type="button" class="cs-btn ghost crew-btn" id="saveCrewBtn"'+(players.length<2?' disabled':'')+'>Güncelle</button>';
+    html+='<button type="button" class="cs-btn ghost crew-btn del" id="delCrewBtn" title="Sabit ekibi sil">×</button>';
+  }else{
+    html+='<span class="crew-lbl">Genelde aynı ekiple mi oynuyorsunuz?</span>';
+    html+='<button type="button" class="cs-btn crew-btn" id="saveCrewBtn"'+(players.length<2?' disabled':'')+'>Sabit Ekip Kaydet</button>';
+  }
+  bar.innerHTML=html;
+  var lb=$('loadCrewBtn');
+  if(lb)lb.onclick=function(){
+    var added=[];
+    savedCrew.forEach(function(n){
+      if(players.length>=20)return;
+      if(!players.some(function(p){return trKey(p.n)===trKey(n)})){
+        players.push({n:n});added.push(n);
+      }
+    });
+    if(!added.length)return;
+    sfx('tick');
+    if(cur&&!done){resetBoard();$('info').textContent='Sabit ekip yüklendi, kurayı çekebilirsiniz.'}
+    else{$('info').textContent='Sabit ekip yüklendi ('+added.length+' oyuncu eklendi).'}
+    syncSmartK();
+    if(lastBill)computeBill(false);
+    save();render();
+    logRadio('[CREW]','Sabit ekip yüklendi ('+players.length+' oyuncu).');
+  };
+  var sb=$('saveCrewBtn');
+  if(sb)sb.onclick=function(){
+    if(players.length<2)return;
+    sfx('click');
+    savedCrew=players.map(function(p){return p.n});
+    save();renderCrewBar();
+    $('info').textContent='Mevcut '+savedCrew.length+' oyuncu sabit ekip olarak kaydedildi.';
+    logRadio('[CREW]','Sabit ekip kaydedildi ('+savedCrew.length+' kişi).');
+  };
+  var db=$('delCrewBtn');
+  if(db)db.onclick=function(){
+    if(!crewDelTimer){
+      sfx('warn');db.textContent='?';db.classList.add('danger');
+      crewDelTimer=setTimeout(function(){crewDelTimer=null;renderCrewBar()},2500);
+      return;
+    }
+    clearTimeout(crewDelTimer);crewDelTimer=null;
+    sfx('click');savedCrew=[];save();renderCrewBar();
+    logRadio('[CREW]','Sabit ekip kaydı silindi.');
+  };
+}
+
+function renderAwards(order){
+  var box=$('awardsBox');
+  var aw=computeNightAwards(order);
+  if(!aw){box.hidden=true;box.innerHTML='';return}
+  var items=[];
+  if(aw.leaders.length){
+    items.push('<div class="award-item"><span class="aw-k">Lider</span><span class="aw-v">'+esc(aw.leaders.join(', '))+'</span> <span class="aw-s">('+aw.topPts+'p)</span></div>');
+  }
+  if(aw.topStreak){
+    items.push('<div class="award-item"><span class="aw-k">En Uzun Seri</span><span class="aw-v">'+esc(aw.topStreak.n)+'</span> <span class="aw-s">('+aw.topStreak.maxW+'G üst üste)</span></div>');
+  }
+  if(aw.bestDuo){
+    items.push('<div class="award-item"><span class="aw-k">Rüya İkili</span><span class="aw-v">'+esc(aw.bestDuo.names)+'</span> <span class="aw-s">('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)</span></div>');
+  }
+  if(aw.worstDuo){
+    items.push('<div class="award-item"><span class="aw-k">Kara Kedi İkilisi</span><span class="aw-v">'+esc(aw.worstDuo.names)+'</span> <span class="aw-s">('+aw.worstDuo.l+'/'+aw.worstDuo.o+'M)</span></div>');
+  }
+  if(!items.length){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  box.innerHTML='<div class="awards-title">Gecenin Ödülleri</div><div class="awards-grid">'+items.join('')+'</div>';
 }
 
 function render(){
   $('count').textContent='('+players.length+')';
   $('rc').textContent=rounds.length?'('+rounds.length+' maç oynandı)':'';
+  $('mapBadgeName').textContent=mapCfg.current;
+  $('teamMode').textContent=getModeText();
   var tWins=0,ctWins=0;
   for(var i=0;i<rounds.length;i++){if(rounds[i].s==='T')tWins++;else if(rounds[i].s==='CT')ctWins++}
   $('scoreSum').textContent=rounds.length?('T '+tWins+' — CT '+ctWins):'';
+
+  renderCrewBar();
+
   var order=sortedPlayers(),topPts=order.length?order[0].p:0;
-  $('list').innerHTML=order.map(function(o,idx){
+  $('sbWrap').hidden=!order.length;
+  $('list').innerHTML=order.map(function(o){
     var isTop=topPts>0&&o.p===topPts;
-    return '<li'+(isTop?' class="top"':'')+'><span class="rk">#'+(idx+1)+'</span><span class="n">'+esc(o.n)+'</span>'+(o.w?'<span class="w" title="Galibiyet">'+o.w+'G</span>':'')+'<span class="pt" title="Puan">'+o.p+'</span><button type="button" class="cs-btn x" data-r="'+o.i+'" aria-label="'+esc(o.n)+' sil">×</button></li>';
+    var stkHtml='';
+    if(o.stk>=2)stkHtml='<span class="stk hot" title="'+o.stk+' maç galibiyet serisi">+'+o.stk+'G</span>';
+    else if(o.stk<=-2)stkHtml='<span class="stk cold" title="'+(-o.stk)+' maç mağlubiyet serisi">'+(-o.stk)+'M</span>';
+    var isDel=delIdx===o.i;
+    return '<li'+(isTop?' class="top"':'')+'>'+
+      '<span class="rk">#'+o.rank+'</span>'+
+      '<span class="n-wrap"><span class="n">'+esc(o.n)+'</span>'+stkHtml+'</span>'+
+      '<span class="stat" title="Oynanan">'+o.o+'</span>'+
+      '<span class="stat g" title="Galibiyet">'+o.w+'</span>'+
+      '<span class="stat m" title="Mağlubiyet">'+o.m+'</span>'+
+      '<span class="pt" title="Puan">'+o.p+'</span>'+
+      '<button type="button" class="cs-btn x'+(isDel?' confirm':'')+'" data-r="'+o.i+'" aria-label="'+esc(o.n)+' sil">'+(isDel?'Sil':'×')+'</button>'+
+    '</li>';
   }).join('');
+
+  renderAwards(order);
+
   $('undo').disabled=!rounds.length;
   $('clear').disabled=!players.length&&!rounds.length&&!cur;
   $('wpBtn').disabled=!players.length;
+  $('pngBtn').disabled=!players.length;
   $('copyBtn').disabled=!players.length;
   renderGames();
 }
@@ -577,21 +1343,66 @@ function renderGames(){
   if(!rounds.length){g.innerHTML='<p class="hint">Henüz oynanan maç yok.</p>';d.innerHTML='';return}
   g.innerHTML=rounds.map(function(r,i){
     var cls=r.s==='T'?' wt':r.s==='CT'?' wct':'';
-    return '<button type="button" class="cs-btn ghost g'+cls+(i===sel?' on':'')+'" data-g="'+i+'" aria-pressed="'+(i===sel)+'"><span class="dot" aria-hidden="true"></span>'+(r.n||i+1)+'. Oyun</button>';
+    var mp=r.map&&r.map!=='fy_snow'?'<span class="gmap">'+esc(r.map)+'</span>':'';
+    return '<button type="button" class="cs-btn ghost g'+cls+(i===sel?' on':'')+'" data-g="'+i+'" aria-pressed="'+(i===sel)+'"><span class="dot" aria-hidden="true"></span>'+(r.n||i+1)+'. Oyun '+mp+'</button>';
   }).join('');
   var r=rounds[sel];if(!r){d.innerHTML='';return}
   function line(l,c,arr,w){return '<p class="dl '+c+'"><b>'+l+(w?' (kazandı)':'')+'</b>: '+arr.map(esc).join(', ')+'</p>'}
-  d.innerHTML='<div class="detail">'+(Array.isArray(r.T)&&Array.isArray(r.CT)?line('Terörist','t',r.T,r.s==='T')+line('Anti-Terör','ct',r.CT,r.s==='CT'):line('Kazanan kadro',r.s==='CT'?'ct':'t',r.w,false))+'</div>';
+  var hasBoth=Array.isArray(r.T)&&Array.isArray(r.CT);
+  var flipLabel=r.s==='T'?'Kazananı Anti-Terör Yap':'Kazananı Terörist Yap';
+  var delLabel=(delMatchIdx===sel)?'Emin misin? Tekrar bas':'Bu Maçı Sil';
+  d.innerHTML='<div class="detail">'+
+    '<div class="detail-head"><span>'+(r.n||sel+1)+'. OYUN DETAYI</span><span>MAP: '+esc(r.map||'fy_snow')+'</span></div>'+
+    (hasBoth?line('Terörist','t',r.T,r.s==='T')+line('Anti-Terör','ct',r.CT,r.s==='CT'):line('Kazanan kadro',r.s==='CT'?'ct':'t',r.w,false))+
+    '<div class="detail-actions">'+
+      (hasBoth?'<button type="button" class="cs-btn" id="flipMatchBtn">'+flipLabel+'</button>':'')+
+      '<button type="button" class="cs-btn ghost'+(delMatchIdx===sel?' danger':'')+'" id="delMatchBtn">'+delLabel+'</button>'+
+    '</div>'+
+  '</div>';
+
+  var fb=$('flipMatchBtn');
+  if(fb)fb.onclick=function(){
+    var target=rounds[sel];if(!target||!Array.isArray(target.T)||!Array.isArray(target.CT))return;
+    sfx('click');
+    target.s=target.s==='T'?'CT':'T';
+    target.w=(target.s==='T'?target.T:target.CT).slice();
+    if(lastBill)computeBill(false);
+    save();render();
+    $('info').textContent=(target.n||sel+1)+'. oyunun kazananı '+(target.s==='T'?'Terörist':'Anti-Terör')+' olarak güncellendi.';
+    logRadio('[ADMIN]',(target.n||sel+1)+'. Oyun güncellendi -> '+(target.s==='T'?'T':'CT')+' Win.');
+  };
+  var db=$('delMatchBtn');
+  if(db)db.onclick=function(){
+    if(delMatchIdx!==sel){
+      sfx('warn');
+      delMatchIdx=sel;
+      if(delMatchTimer)clearTimeout(delMatchTimer);
+      delMatchTimer=setTimeout(function(){delMatchIdx=-1;delMatchTimer=null;renderGames()},3000);
+      renderGames();
+      return;
+    }
+    clearTimeout(delMatchTimer);delMatchTimer=null;delMatchIdx=-1;
+    sfx('click');
+    var removedNum=rounds[sel].n||(sel+1);
+    rounds.splice(sel,1);
+    for(var k=0;k<rounds.length;k++)rounds[k].n=k+1;
+    if(sel>=rounds.length)sel=rounds.length-1;
+    if(lastBill){if(rounds.length)computeBill(false);else{lastBill=null;$('billOut').innerHTML=''}}
+    save();render();
+    $('info').textContent=removedNum+'. oyun kayıtlardan silindi.';
+    logRadio('[ADMIN]',removedNum+'. Oyun silindi.');
+  };
 }
 
+/* Oyuncu Ekleme & Güvenli Silme */
 function add(){
   var raw=$('name').value.trim();if(!raw)return;
-  var parts=raw.split(',').map(function(x){return x.trim().slice(0,24)}).filter(Boolean);
+  var parts=raw.split(',').map(normName).filter(Boolean);
   if(!parts.length)return;
   var added=[],skippedDup=0,hitLimit=false;
   parts.forEach(function(v){
     if(players.length>=20){hitLimit=true;return}
-    if(players.some(function(p){return p.n.toLowerCase()===v.toLowerCase()})){skippedDup++;return}
+    if(players.some(function(p){return trKey(p.n)===trKey(v)})){skippedDup++;return}
     players.push({n:v});added.push(v);
   });
   if(!added.length){
@@ -603,47 +1414,67 @@ function add(){
   $('name').value='';
   if(cur&&!done){resetBoard();$('info').textContent='Kadro güncellendi, yeni kura çekebilirsiniz.'}
   else{$('info').textContent=skippedDup?(skippedDup+' mükerrer isim atlandı.'):hitLimit?'20 kişi sınırına ulaşıldı.':'';}
-  lastBill=null;$('billOut').innerHTML='';
+  syncSmartK();
+  if(lastBill)computeBill(false);
   save();render();
   logRadio('[SERVER]',added.join(', ')+' connected ('+players.length+'/20)');
   $('name').focus();
 }
 $('addBtn').onclick=add;
 $('name').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();add()}};
+
 $('list').onclick=function(e){
   var b=e.target.closest('button[data-r]');
   if(!b)return;
+  var idx=+b.getAttribute('data-r');
+  if(delIdx!==idx){
+    sfx('warn');
+    delIdx=idx;
+    if(delTimer)clearTimeout(delTimer);
+    delTimer=setTimeout(function(){delIdx=-1;delTimer=null;render()},2600);
+    render();
+    return;
+  }
+  clearTimeout(delTimer);delTimer=null;delIdx=-1;
   sfx('click');
-  var idx=+b.getAttribute('data-r'),gone=players[idx]?players[idx].n:'';
+  var gone=players[idx]?players[idx].n:'';
   players.splice(idx,1);
-  lastBill=null;$('billOut').innerHTML='';
   if(cur&&!done){
     resetBoard();
     $('info').textContent=players.length>=2?'Oyuncu çıkarıldı, kurayı tekrar çekin.':'Kura için en az 2 oyuncu gerekli.';
   }else if(players.length<2){
     resetBoard();
+  }else if(cur&&done){
+    var stillIn=cur.T.concat(cur.CT).every(function(nm){return players.some(function(p){return p.n===nm})});
+    if(!stillIn)resetBoard();
   }
+  syncSmartK();
+  if(lastBill){if(players.length>=2&&rounds.length)computeBill(false);else{lastBill=null;$('billOut').innerHTML=''}}
   save();render();
   if(gone)logRadio('[SERVER]',gone+' disconnected');
 };
+
 $('clear').onclick=function(){
   var b=$('clear');
   if(!ct){sfx('warn');b.textContent='Emin misin? Tekrar bas';ct=setTimeout(function(){b.textContent='Listeyi temizle';ct=null},3000);return}
   sfx('click');clearTimeout(ct);ct=null;b.textContent='Listeyi temizle';
-  players=[];rounds=[];sel=-1;last='';lastBill=null;
+  players=[];rounds=[];sel=-1;last='';lastBill=null;delIdx=-1;delMatchIdx=-1;
+  billCfg.kManual=false;
   resetBoard();
   save();render();
   $('billOut').innerHTML='';$('info').textContent='';$('shareMsg').textContent='';
   logRadio('[SERVER]','Kadro temizlendi.');
 };
 
-/* Ön hesaplamalı hızlı eşleştirme motoru (mobilde sıfır kasma) */
-function key(a,b){var A=a.slice().sort().join('|'),B=b.slice().sort().join('|');return A<B?A+'//'+B:B+'//'+A}
-function tk(a){return a.slice().sort().join('|')}
-function pk(a,b){return a<b?a+'|'+b:b+'|'+a}
+/* Kesin Optimizasyonlu Kura Motoru (N<=12 Tam Kombinasyon + Taraf & Tek Sayı Adaleti) */
+var SEP='\x00';
+function key(a,b){var A=a.slice().sort().join(SEP),B=b.slice().sort().join(SEP);return A<B?A+'//'+B:B+'//'+A}
+function tk(a){return a.slice().sort().join(SEP)}
+function pk(a,b){return a<b?a+SEP+b:b+SEP+a}
+
 function prepareMatchCtx(names){
   var H=rounds.filter(function(r){return Array.isArray(r.T)&&Array.isArray(r.CT)});
-  var n=H.length,pc={},teamSet={},lastT=null,lastCT=null,sideBias={},streak={};
+  var n=H.length,pc={},teamSet={},lastT=null,lastCT=null,sideBias={},sizeBias={},streak={};
   for(var rIdx=0;rIdx<n;rIdx++){
     var r=H[rIdx];
     teamSet[tk(r.T)]=1;teamSet[tk(r.CT)]=1;
@@ -658,11 +1489,19 @@ function prepareMatchCtx(names){
         }
       }
     }
+    if(r.T.length!==r.CT.length){
+      var sm=r.T.length<r.CT.length?r.T:r.CT;
+      var bg=r.T.length>r.CT.length?r.T:r.CT;
+      sm.forEach(function(p){sizeBias[p]=(sizeBias[p]||0)-1});
+      bg.forEach(function(p){sizeBias[p]=(sizeBias[p]||0)+1});
+    }
   }
+  var lastHistKey='';
   if(n>=1){
     lastT={};lastCT={};
     H[n-1].T.forEach(function(p){lastT[p]=1});
     H[n-1].CT.forEach(function(p){lastCT[p]=1});
+    lastHistKey=key(H[n-1].T,H[n-1].CT);
   }
   if(n>=2){
     var r1=H[n-1],r2=H[n-2];
@@ -672,8 +1511,9 @@ function prepareMatchCtx(names){
       if(s1&&s1===s2)streak[p]=s1;
     });
   }
-  return{pc:pc,teamSet:teamSet,lastT:lastT,lastCT:lastCT,sideBias:sideBias,streak:streak};
+  return{pc:pc,teamSet:teamSet,lastT:lastT,lastCT:lastCT,sideBias:sideBias,sizeBias:sizeBias,streak:streak,lastHistKey:lastHistKey,histCount:n};
 }
+
 function scoreMatchFast(T,CT,ctx){
   var pen=0,i,j,c;
   for(i=0;i<T.length;i++)for(j=i+1;j<T.length;j++){c=ctx.pc[pk(T[i],T[j])]||0;if(c)pen+=c*c*4}
@@ -690,16 +1530,86 @@ function scoreMatchFast(T,CT,ctx){
   if(ctx.teamSet[tk(CT)])pen+=500;
   for(i=0;i<T.length;i++){
     var tp=T[i],tb=ctx.sideBias[tp]||0;
-    if(tb>0)pen+=tb*3;
+    if(tb>0)pen+=tb*tb*12;
     if(ctx.streak[tp]==='T')pen+=400;
   }
   for(i=0;i<CT.length;i++){
     var cp=CT[i],cb=ctx.sideBias[cp]||0;
-    if(cb<0)pen+=(-cb)*3;
+    if(cb<0)pen+=cb*cb*12;
     if(ctx.streak[cp]==='CT')pen+=400;
+  }
+  if(T.length!==CT.length){
+    var sm=T.length<CT.length?T:CT;
+    var bg=T.length>CT.length?T:CT;
+    for(i=0;i<sm.length;i++){
+      var sb=ctx.sizeBias[sm[i]]||0;
+      if(sb<0)pen+=sb*sb*180;
+    }
+    for(i=0;i<bg.length;i++){
+      var bb=ctx.sizeBias[bg[i]]||0;
+      if(bb>0)pen+=bb*bb*90;
+    }
   }
   return pen;
 }
+
+function summarizeDrawFairness(T,CT,ctx){
+  if(!ctx.histCount)return null;
+  var repPairs=0,streakHits=0,i,j;
+  for(i=0;i<T.length;i++)for(j=i+1;j<T.length;j++)if(ctx.pc[pk(T[i],T[j])])repPairs++;
+  for(i=0;i<CT.length;i++)for(j=i+1;j<CT.length;j++)if(ctx.pc[pk(CT[i],CT[j])])repPairs++;
+  for(i=0;i<T.length;i++)if(ctx.streak[T[i]]==='T')streakHits++;
+  for(i=0;i<CT.length;i++)if(ctx.streak[CT[i]]==='CT')streakHits++;
+  return{repPairs:repPairs,streakHits:streakHits};
+}
+
+function findOptimalSplit(names,ctx,avoidKey){
+  var n=names.length,half=Math.floor(n/2),bv=1e12,best=null,ties=0;
+  var histKey=ctx.lastHistKey;
+
+  function evalPair(A,B){
+    var mk=key(A,B);
+    var extra=(avoidKey&&mk===avoidKey?1000:0)+(histKey&&mk===histKey?1000:0);
+    var opts=[[A,B],[B,A]];
+    for(var s=0;s<2;s++){
+      var o=opts[s];
+      var v=scoreMatchFast(o[0],o[1],ctx)+extra;
+      if(v<bv){
+        bv=v;ties=1;best=[o[0].slice(),o[1].slice()];
+      }else if(v===bv){
+        ties++;
+        if(Math.random()<1/ties)best=[o[0].slice(),o[1].slice()];
+      }
+    }
+  }
+
+  if(n<=12){
+    var picked=new Array(n);
+    var even=(n%2===0);
+    function comb(start,need){
+      if(need===0){
+        var A=[],B=[];
+        for(var i=0;i<n;i++){if(picked[i])A.push(names[i]);else B.push(names[i])}
+        evalPair(A,B);
+        return;
+      }
+      for(var i=start;i<=n-need;i++){
+        picked[i]=1;
+        comb(i+1,need-1);
+        picked[i]=0;
+      }
+    }
+    if(even){picked[0]=1;comb(1,half-1)}
+    else{comb(0,half)}
+  }else{
+    for(var it=0;it<800;it++){
+      var sh=shuffle(names);
+      evalPair(sh.slice(0,half),sh.slice(half));
+    }
+  }
+  return[shuffle(best[0]),shuffle(best[1])];
+}
+
 function draw(){
   if(players.length<2){sfx('warn');$('info').textContent='Kura için en az 2 oyuncu gerekli.';return}
   if(cur&&!done){
@@ -718,19 +1628,24 @@ function draw(){
   }
   sfx('draw');
   var names=players.map(function(p){return p.n});
-  var ctx=prepareMatchCtx(names),half=Math.floor(names.length/2),best=null,bv=1e9,i;
-  var iters=names.length<=10?300:600;
-  for(i=0;i<iters;i++){
-    var sh=shuffle(names),a=sh.slice(0,half),b=sh.slice(half);
-    var ab=[[a,b],[b,a]];
-    for(var sideIdx=0;sideIdx<2;sideIdx++){
-      var o=ab[sideIdx];
-      var v=scoreMatchFast(o[0],o[1],ctx)+(key(o[0],o[1])===last?1000:0);
-      if(v<bv||(v===bv&&Math.random()<.5)){bv=v;best=o}
-    }
-  }
-  last=key(best[0],best[1]);cur={T:best[0],CT:best[1]};done=false;show();render();
+  var ctx=prepareMatchCtx(names);
+  var best=findOptimalSplit(names,ctx,last);
+  last=key(best[0],best[1]);
+  cur={T:best[0],CT:best[1],map:mapCfg.current};
+  done=false;
+  lastDrawMeta=summarizeDrawFairness(cur.T,cur.CT,ctx);
+  show(false);
+  save();
+  render();
 }
+
+function renderFairBadge(){
+  var fb=$('fairBadge');
+  if(!cur||!lastDrawMeta){fb.hidden=true;return}
+  fb.hidden=false;
+  fb.innerHTML='Adil Kura • Öncekiyle çakışan ikili: <b>'+lastDrawMeta.repPairs+'</b> • Üst üste 3. taraf: <b>'+lastDrawMeta.streakHits+'</b>';
+}
+
 function finishReveal(){
   if(!cur||!timers.length)return;
   clearTimers();
@@ -744,91 +1659,345 @@ function finishReveal(){
   });
   setProgress(100,false);
 }
-function show(){
+
+function show(instant){
   clearTimers();
   function col(cls,title,cnt){return '<div class="team '+cls+'"><h3>'+title+'<span>('+cnt+')</span></h3><div class="body"></div></div>'}
-  $('out').innerHTML='<div class="teams">'+col('t','Terörist',cur.T.length)+col('ct','Anti-Terör',cur.CT.length)+'</div>';
+  $('out').innerHTML='<div class="teams" id="teamsGrid" title="Animasyonu hızlandırmak için dokun">'+col('t','Terörist',cur.T.length)+col('ct','Anti-Terör',cur.CT.length)+'</div>';
   var bodies=document.querySelectorAll('.team .body');
-  var total=cur.T.length+cur.CT.length,shown=0;
-  setProgress(0,true);
-  [cur.T,cur.CT].forEach(function(arr,ti){
-    arr.forEach(function(n,k){
-      timers.push(setTimeout(function(){
-        shown++;
-        sfx(shown===total?'cock':'tick');
-        var e=document.createElement('div');e.className='p';e.textContent=n;bodies[ti].appendChild(e);
-        setProgress((shown/total)*100,true);
-        if(shown===total){
-          timers=[];
-          timers.push(setTimeout(function(){setProgress(100,false);timers=[]},350));
-        }
-      },(k*2+ti)*155));
+  var gridEl=$('teamsGrid');
+  if(gridEl)gridEl.onclick=function(){if(timers.length)finishReveal()};
+
+  if(instant){
+    [cur.T,cur.CT].forEach(function(arr,ti){
+      arr.forEach(function(n){
+        var e=document.createElement('div');e.className='p';e.style.animation='none';e.textContent=n;bodies[ti].appendChild(e);
+      });
     });
-  });
-  $('res').hidden=false;$('wT').disabled=false;$('wCT').disabled=false;
-  $('info').textContent=players.length%2?'Oyuncu sayısı tek, bir takım bir kişi fazla.':'';
+    setProgress(0,false);
+  }else{
+    var total=cur.T.length+cur.CT.length,shown=0;
+    setProgress(0,true);
+    [cur.T,cur.CT].forEach(function(arr,ti){
+      arr.forEach(function(n,k){
+        timers.push(setTimeout(function(){
+          shown++;
+          sfx(shown===total?'cock':'tick');
+          var e=document.createElement('div');e.className='p';e.textContent=n;bodies[ti].appendChild(e);
+          setProgress((shown/total)*100,true);
+          if(shown===total){
+            timers=[];
+            timers.push(setTimeout(function(){setProgress(100,false);timers=[]},320));
+          }
+        },(k*2+ti)*145));
+      });
+    });
+  }
+  $('res').hidden=false;
+  $('wT').disabled=done;
+  $('wCT').disabled=done;
+  $('info').textContent=(!done&&players.length%2)?'Oyuncu sayısı tek, eksik takım dengesi gözetildi.':'';
   $('draw').textContent='Tekrar çek';
+  renderFairBadge();
 }
+
 function win(s){
   if(!cur||done)return;
   finishReveal();
   done=true;
   if(dt){clearTimeout(dt);dt=null;dtAt=0}
   sfx(s==='T'?'winT':'winCT');
-  rounds.push({n:rounds.length+1,w:cur[s].slice(),s:s,T:cur.T.slice(),CT:cur.CT.slice()});
-  lastBill=null;$('billOut').innerHTML='';
+  var roundMap=cur.map||mapCfg.current;
+  rounds.push({n:rounds.length+1,w:cur[s].slice(),s:s,T:cur.T.slice(),CT:cur.CT.slice(),map:roundMap});
+  if(lastBill)computeBill(false);
   save();render();
   $('wT').disabled=true;$('wCT').disabled=true;
-  $('info').textContent=(s==='T'?'Terörist':'Anti-Terör')+' takımının her oyuncusuna 3 puan yazıldı.';
+  $('info').textContent=(s==='T'?'Terörist':'Anti-Terör')+' takımının her oyuncusuna 3 puan yazıldı ('+roundMap+').';
 }
 $('wT').onclick=function(){win('T')};
 $('wCT').onclick=function(){win('CT')};
 $('draw').onclick=draw;
-$('games').onclick=function(e){var b=e.target.closest('button[data-g]');if(!b)return;sfx('click');var i=+b.getAttribute('data-g');sel=(sel===i)?-1:i;renderGames()};
+$('games').onclick=function(e){
+  var b=e.target.closest('button[data-g]');
+  if(!b)return;
+  sfx('click');
+  var i=+b.getAttribute('data-g');
+  delMatchIdx=-1;
+  sel=(sel===i)?-1:i;
+  renderGames();
+};
+
+/* Son Maçı Geri Al (Onaylı + Kadroyu Ekrana Geri Yükler) */
 $('undo').onclick=function(){
   if(!rounds.length)return;
-  sfx('warn');
-  var r=rounds.pop();if(sel>=rounds.length)sel=-1;
-  lastBill=null;
+  var b=$('undo');
+  if(!ut){
+    sfx('warn');
+    b.textContent='Emin misin? Tekrar bas';
+    ut=setTimeout(function(){b.textContent='Son maçı geri al';ut=null},3000);
+    return;
+  }
+  clearTimeout(ut);ut=null;b.textContent='Son maçı geri al';
+  sfx('click');
+  var r=rounds.pop();
+  if(sel>=rounds.length)sel=-1;
+  if(Array.isArray(r.T)&&Array.isArray(r.CT)){
+    cur={T:r.T.slice(),CT:r.CT.slice(),map:r.map||mapCfg.current};
+    done=false;
+    last=key(cur.T,cur.CT);
+    lastDrawMeta=null;
+    show(true);
+  }
+  if(lastBill){if(rounds.length)computeBill(false);else{lastBill=null;$('billOut').innerHTML=''}}
   save();render();
-  if(cur&&done&&r.s){done=false;$('wT').disabled=false;$('wCT').disabled=false}
-  $('billOut').innerHTML='';$('info').textContent='Son maç geri alındı.';
+  $('info').textContent='Son maç geri alındı; takımlar ekranda, doğru kazananı işaretleyebilirsin.';
   logRadio('[SV_RESTART]','mp_restartgame 1');
 };
+
 $('reset').onclick=function(){
   var b=$('reset');
   if(!rt){sfx('warn');b.textContent='Emin misin? Tekrar bas';rt=setTimeout(function(){b.textContent='Geceyi sıfırla';rt=null},3000);return}
   sfx('click');clearTimeout(rt);rt=null;b.textContent='Geceyi sıfırla';
-  rounds=[];sel=-1;last='';lastBill=null;
+  rounds=[];sel=-1;last='';lastBill=null;delMatchIdx=-1;
+  mapCfg.used=[];
   resetBoard();
-  try{localStorage.removeItem('cs-rounds')}catch(e){}
-  save();render();
-  $('billOut').innerHTML='';$('info').textContent='Puanlar ve maç geçmişi sıfırlandı.';$('shareMsg').textContent='';
+  try{localStorage.removeItem('cs-rounds');localStorage.removeItem('cs-cur')}catch(e){}
+  save();render();renderWheelUI();
+  $('billOut').innerHTML='';$('info').textContent='Puanlar ve maç geçmişi sıfırlandı (sabit ekip ve kadro korundu).';$('shareMsg').textContent='';
   logRadio('[SV_RESTART]','mp_restartgame 1 (0-0)');
 };
 
-/* Eşit puanda kura çekmeden pay bölme */
+/* =========================================================
+   İSTEĞE BAĞLI HARİTA ÇARKI (10 BOMBASIZ + 5 DİĞER HARİTA)
+   ========================================================= */
+function getCurrentPool(){return MAP_POOLS[mapCfg.cat]||MAP_POOLS.nobomb}
+function getEligibleMaps(){
+  var pool=getCurrentPool();
+  if(!mapCfg.noRepeat)return pool.slice();
+  var rem=pool.filter(function(m){return mapCfg.used.indexOf(m)===-1});
+  return rem.length?rem:pool.slice();
+}
+function setActiveMap(mp,announce){
+  mapCfg.current=mp;
+  if(cur&&!done)cur.map=mp;
+  $('mapBadgeName').textContent=mp;
+  $('teamMode').textContent=getModeText();
+  $('wheelResult').innerHTML='Aktif harita: <b>'+esc(mp)+'</b>';
+  save();
+  renderWheelChips();
+  if(announce)logRadio('[MAP]','changelevel '+mp);
+}
+function drawWheelCanvas(){
+  var cv=$('wheelCanvas');
+  if(!cv)return;
+  var ctx=cv.getContext('2d');
+  var W=cv.width,H=cv.height,cx=W/2,cy=H/2,rad=W/2-14;
+  ctx.clearRect(0,0,W,H);
+
+  var pool=getCurrentPool(),n=pool.length,slice=(Math.PI*2)/n;
+  /* Outer VGUI bezel */
+  ctx.beginPath();ctx.arc(cx,cy,rad+8,0,Math.PI*2);
+  ctx.fillStyle='#292c21';ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle='#8c9284';ctx.stroke();
+
+  for(var i=0;i<n;i++){
+    var a0=wheelAngle+i*slice,a1=a0+slice;
+    var isUsed=mapCfg.noRepeat&&mapCfg.used.indexOf(pool[i])>-1;
+    var isCur=pool[i]===mapCfg.current;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,rad,a0,a1);ctx.closePath();
+    ctx.fillStyle=isUsed?'#252920':WHEEL_COLORS[i%WHEEL_COLORS.length];
+    ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle=isCur?'#c4b550':'#1d2118';ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(a0+slice/2);
+    ctx.textAlign='right';
+    ctx.textBaseline='middle';
+    ctx.fillStyle=isUsed?'#737c6b':(isCur?'#ffdf73':'#eef1e8');
+    ctx.font=(n>6?'bold 21px':'bold 24px')+' Consolas,monospace,Tahoma';
+    ctx.fillText(pool[i],rad-22,0);
+    ctx.restore();
+  }
+
+  /* Center hub */
+  ctx.beginPath();ctx.arc(cx,cy,32,0,Math.PI*2);
+  ctx.fillStyle='#4a5942';ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle='#c4b550';ctx.stroke();
+  ctx.fillStyle='#c4b550';
+  ctx.font='bold 16px Consolas,monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('1.6',cx,cy+1);
+}
+
+function renderWheelChips(){
+  var pool=getCurrentPool();
+  $('mapChips').innerHTML=pool.map(function(m){
+    var isA=m===mapCfg.current,isU=mapCfg.noRepeat&&mapCfg.used.indexOf(m)>-1;
+    return '<button type="button" class="cs-btn mchip'+(isA?' active':'')+(isU?' used':'')+'" data-map="'+esc(m)+'">'+esc(m)+'</button>';
+  }).join('');
+  var usedInCat=pool.filter(function(m){return mapCfg.used.indexOf(m)>-1}).length;
+  $('clearUsedMaps').hidden=!(mapCfg.noRepeat&&usedInCat>0);
+}
+
+function renderWheelUI(){
+  $('tabNoBomb').classList.toggle('on',mapCfg.cat==='nobomb');
+  $('tabClassic').classList.toggle('on',mapCfg.cat==='classic');
+  $('noRepeatMap').checked=mapCfg.noRepeat;
+  $('wheelResult').innerHTML='Aktif harita: <b>'+esc(mapCfg.current)+'</b>';
+  renderWheelChips();
+  drawWheelCanvas();
+}
+
+function toggleWheel(forceOpen){
+  wheelOpen=(typeof forceOpen==='boolean')?forceOpen:!wheelOpen;
+  $('wheelPanel').hidden=!wheelOpen;
+  $('wheelToggle').setAttribute('aria-expanded',String(wheelOpen));
+  $('wheelToggleHint').textContent=wheelOpen?'Kapat ▴':'Aç ▾';
+  if(wheelOpen){
+    renderWheelUI();
+  }
+}
+$('wheelToggle').onclick=function(){sfx('click');toggleWheel()};
+$('mapBadge').onclick=function(){
+  sfx('click');
+  toggleWheel(true);
+  $('wheelToggle').scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+$('tabNoBomb').onclick=function(){
+  if(wheelSpinning)return;
+  sfx('click');mapCfg.cat='nobomb';save();renderWheelUI();
+};
+$('tabClassic').onclick=function(){
+  if(wheelSpinning)return;
+  sfx('click');mapCfg.cat='classic';save();renderWheelUI();
+};
+$('noRepeatMap').onchange=function(){
+  mapCfg.noRepeat=$('noRepeatMap').checked;save();renderWheelUI();
+};
+$('clearUsedMaps').onclick=function(){
+  sfx('click');
+  var pool=getCurrentPool();
+  mapCfg.used=mapCfg.used.filter(function(m){return pool.indexOf(m)===-1});
+  save();renderWheelUI();
+};
+$('resetMapBtn').onclick=function(){
+  if(wheelSpinning)return;
+  sfx('click');setActiveMap('fy_snow',true);drawWheelCanvas();
+};
+$('mapChips').onclick=function(e){
+  if(wheelSpinning)return;
+  var b=e.target.closest('button[data-map]');
+  if(!b)return;
+  sfx('click');
+  setActiveMap(b.getAttribute('data-map'),true);
+  drawWheelCanvas();
+};
+
+$('spinBtn').onclick=function(){
+  if(wheelSpinning)return;
+  var pool=getCurrentPool(),n=pool.length,slice=(Math.PI*2)/n;
+  var eligible=getEligibleMaps();
+  if(mapCfg.noRepeat&&pool.every(function(m){return mapCfg.used.indexOf(m)>-1})){
+    mapCfg.used=mapCfg.used.filter(function(m){return pool.indexOf(m)===-1});
+    eligible=pool.slice();
+  }
+  var winMap=eligible[Math.floor(Math.random()*eligible.length)];
+  var winIdx=pool.indexOf(winMap);
+  var offsetInSlice=(0.2+Math.random()*0.6)*slice;
+  /* Hedef açı: (-PI/2 - targetAngle) mod 2PI === winIdx*slice + offsetInSlice */
+  var baseTarget=(-Math.PI/2)-(winIdx*slice+offsetInSlice);
+  var twoPi=Math.PI*2;
+  var normCurrent=((wheelAngle%twoPi)+twoPi)%twoPi;
+  var normBase=((baseTarget%twoPi)+twoPi)%twoPi;
+  var delta=normBase-normCurrent;
+  if(delta<=0)delta+=twoPi;
+  var extraSpins=(5+Math.floor(Math.random()*3))*twoPi;
+  var startAngle=wheelAngle,endAngle=startAngle+extraSpins+delta;
+
+  wheelSpinning=true;
+  $('spinBtn').disabled=true;
+  $('wheelResult').innerHTML='Çark dönüyor...';
+  sfx('cock');
+
+  var dur=3200,t0=performance.now(),lastSliceIdx=-1;
+  function step(now){
+    var p=Math.min(1,(now-t0)/dur);
+    var ease=1-Math.pow(1-p,3.2);
+    wheelAngle=startAngle+(endAngle-startAngle)*ease;
+    var rel=(((-Math.PI/2-wheelAngle)%twoPi)+twoPi)%twoPi;
+    var curSlice=Math.floor(rel/slice)%n;
+    if(curSlice!==lastSliceIdx){
+      if(lastSliceIdx!==-1)sfx('tick');
+      lastSliceIdx=curSlice;
+    }
+    drawWheelCanvas();
+    if(p<1){
+      wheelRaf=requestAnimationFrame(step);
+    }else{
+      wheelSpinning=false;
+      $('spinBtn').disabled=false;
+      if(mapCfg.noRepeat&&mapCfg.used.indexOf(winMap)===-1)mapCfg.used.push(winMap);
+      setActiveMap(winMap,false);
+      drawWheelCanvas();
+      var rPick=Math.random()<.5?'locknload':'gogogo';
+      playRadioFile(rPick);
+      logRadio('[MAP WHEEL]','Seçilen harita: '+winMap);
+    }
+  }
+  wheelRaf=requestAnimationFrame(step);
+};
+
+/* =========================================================
+   HESAP KİMDEN? — NET, ANLAŞILIR, CANLI & TÜRKÇE TUTAR UYUMLU
+   ========================================================= */
 function gcd(a,b){while(b){var t=a%b;a=b;b=t}return a||1}
 function fmtPct(ratio){
   var v=Math.round(ratio*1000)/10;
   return '%'+String(v).replace('.',',');
 }
 function fmtTL(v){
-  return (Math.round(v*100)/100).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:2})+' ₺';
+  var rounded=Math.round(v*100)/100;
+  var hasDec=Math.abs(rounded-Math.round(rounded))>0.001;
+  return rounded.toLocaleString('tr-TR',{minimumFractionDigits:hasDec?2:0,maximumFractionDigits:2})+' ₺';
 }
-$('pay').onclick=function(){
-  var out=$('billOut');
-  if(players.length<2){sfx('warn');out.innerHTML='<p class="hint">Önce oyuncuları ekle.</p>';return}
-  if(!rounds.length){sfx('warn');out.innerHTML='<p class="hint">Henüz kayıtlı maç yok. Önce kazanan takımı işaretle.</p>';return}
-  sfx('c4');
-  var rawK=parseInt($('k').value,10);
-  var k=Math.max(1,Math.min(players.length,isNaN(rawK)||rawK<1?4:rawK));
-  $('k').value=k;
-  var amtRaw=parseFloat($('billAmt').value);
-  var amt=(!isNaN(amtRaw)&&amtRaw>0)?amtRaw:0;
+function applyRounding(val,step){
+  if(!step||val<=0)return Math.round(val*100)/100;
+  return Math.round(val/step)*step;
+}
 
-  var wm=buildWinsMap();
-  var arr=players.map(function(p,i){return{i:i,n:p.n,p:(wm[p.n]||0)*3}}).sort(function(a,b){return a.p-b.p||a.i-b.i});
+function computeBill(playSound){
+  var out=$('billOut');
+  if(players.length<2){
+    if(playSound)sfx('warn');
+    out.innerHTML='<p class="hint">Önce en az 2 oyuncu ekle.</p>';
+    lastBill=null;
+    return;
+  }
+  if(!rounds.length){
+    if(playSound)sfx('warn');
+    out.innerHTML='<p class="hint">Henüz kayıtlı maç yok. Önce kazanan takımı işaretle.</p>';
+    lastBill=null;
+    return;
+  }
+  if(playSound)sfx('c4');
+
+  var rawK=parseInt(String($('k').value).replace(/[^0-9]/g,''),10);
+  var k=Math.max(1,Math.min(players.length,isNaN(rawK)||rawK<1?Math.max(1,Math.floor(players.length/2)):rawK));
+  billCfg.k=k;
+  $('k').value=k;
+
+  billCfg.amtStr=$('billAmt').value;
+  var amt=parseTL(billCfg.amtStr);
+  var step=billCfg.roundStep||0;
+  save();
+
+  var sm=buildPlayerStats();
+  var arr=players.map(function(p,i){
+    var st=sm[p.n]||{o:0,g:0,m:0};
+    return{i:i,n:p.n,p:st.g*3,o:st.o,g:st.g};
+  }).sort(function(a,b){return a.p-b.p||a.i-b.i});
+
   var cut=arr[k-1].p;
   var below=arr.filter(function(x){return x.p<cut});
   var atCut=arr.filter(function(x){return x.p===cut});
@@ -846,24 +2015,125 @@ $('pay').onclick=function(){
     splitDen=atCut.length/g;
   }
 
-  var fullPct=fmtPct(1/k),fullTL=amt?(' • '+fmtTL(amt/k)):'';
-  var html='<div class="payers">';
-  if(fullList.length){
-    html+='<p class="pay-line full"><span class="pay-badge">1 TAM PAY ('+fullPct+fullTL+')</span>'+fullList.map(function(x){return '<b>'+esc(x.n)+'</b> ('+x.p+'p)'}).join(', ')+'</p>';
-  }
-  if(splitList.length){
-    var sRatio=rem/(splitList.length*k),sPct=fmtPct(sRatio),sTL=amt?(' • '+fmtTL(amt*sRatio)):'';
-    var frac=splitNum+'/'+splitDen+' PAY';
-    html+='<p class="pay-line split"><span class="pay-badge">'+frac+' ('+sPct+sTL+')</span>'+splitList.map(function(x){return '<b>'+esc(x.n)+'</b> ('+x.p+'p)'}).join(', ')+' — '+cut+' puanda eşit oldukları için kalan '+rem+' payı bölüştü</p>';
-  }
-  html+='</div>';
-  lastBill={k:k,amt:amt,cut:cut,rem:rem,fullList:fullList,splitList:splitList,splitNum:splitNum,splitDen:splitDen};
-  out.innerHTML=html;
-};
+  var fullRatio=1/k;
+  var fullRawTL=amt?amt*fullRatio:0;
+  var fullFinalTL=amt?applyRounding(fullRawTL,step):0;
 
-/* Profesyonel WhatsApp Maç Raporu (Sıfır kırık emoji / tüm cihazlarla tam uyumlu) */
+  var splitRatio=splitList.length?rem/(splitList.length*k):0;
+  var splitRawTL=amt?amt*splitRatio:0;
+  var splitFinalTL=amt?applyRounding(splitRawTL,step):0;
+
+  var totalCollected=amt?(fullList.length*fullFinalTL+splitList.length*splitFinalTL):0;
+  var diff=amt?Math.round((totalCollected-amt)*100)/100:0;
+
+  lastBill={
+    k:k,amt:amt,step:step,cut:cut,rem:rem,
+    fullList:fullList,splitList:splitList,
+    splitNum:splitNum,splitDen:splitDen,
+    fullRatio:fullRatio,fullTL:fullFinalTL,
+    splitRatio:splitRatio,splitTL:splitFinalTL,
+    totalCollected:totalCollected,diff:diff
+  };
+
+  var html='<div class="bill-card">';
+  if(amt>0){
+    html+='<div class="bill-summary"><span class="bs-tot">Toplam: '+fmtTL(amt)+'</span><span class="bs-sub">'+k+' Pay • 1 Tam Pay = '+fmtTL(amt/k)+'</span></div>';
+  }else{
+    html+='<div class="bill-no-amt">Tutar girilmedi. Yukarıdaki <b>Toplam Tutar (₺)</b> kutusuna toplam hesabı yazınca kişi başı TL tutarı anında görünür.</div>';
+  }
+
+  if(fullList.length){
+    html+='<div class="bill-group">';
+    html+='<div class="bill-ghead full"><span>Tam Pay Ödeyecekler ('+fullList.length+' kişi)</span><span class="g-sub">Kişi başı '+fmtPct(fullRatio)+(amt?' • '+fmtTL(fullFinalTL):'')+'</span></div>';
+    html+='<div class="bill-rows">';
+    fullList.forEach(function(x){
+      html+='<div class="brow full-row">'+
+        '<div class="brow-left"><div class="brow-name">'+esc(x.n)+'</div><div class="brow-meta">'+x.p+' puan ('+x.g+'G / '+x.o+'O) • 1 Tam Pay</div></div>'+
+        '<div class="brow-right"><span class="brow-tl">'+(amt?fmtTL(fullFinalTL):fmtPct(fullRatio))+'</span><span class="brow-pct">'+(amt?('Toplamın '+fmtPct(fullRatio)+'’i'):'1 Tam Pay')+'</span></div>'+
+      '</div>';
+    });
+    html+='</div></div>';
+  }
+
+  if(splitList.length){
+    html+='<div class="bill-group">';
+    html+='<div class="bill-ghead split"><span>Eşit Puanla Pay Bölüşenler ('+splitList.length+' kişi)</span><span class="g-sub">Kişi başı '+splitNum+'/'+splitDen+' pay'+(amt?' • '+fmtTL(splitFinalTL):'')+'</span></div>';
+    html+='<p class="bill-note">'+cut+' puanda '+splitList.length+' kişi eşit olduğu için kalan '+rem+' tam payı aralarında eşit bölüştü (her biri toplam hesabın '+fmtPct(splitRatio)+'’ini öder).</p>';
+    html+='<div class="bill-rows">';
+    splitList.forEach(function(x){
+      html+='<div class="brow split-row">'+
+        '<div class="brow-left"><div class="brow-name">'+esc(x.n)+'</div><div class="brow-meta">'+x.p+' puan ('+x.g+'G / '+x.o+'O) • '+splitNum+'/'+splitDen+' Tam Pay</div></div>'+
+        '<div class="brow-right"><span class="brow-tl">'+(amt?fmtTL(splitFinalTL):fmtPct(splitRatio))+'</span><span class="brow-pct">'+(amt?('Toplamın '+fmtPct(splitRatio)+'’i'):(splitNum+'/'+splitDen+' Pay'))+'</span></div>'+
+      '</div>';
+    });
+    html+='</div></div>';
+  }
+
+  if(amt>0){
+    var diffTxt='';
+    if(Math.abs(diff)>=0.01){
+      diffTxt='<span class="bc-diff">'+(step?('Yuvarlama farkı: '+(diff>0?'+':'')+fmtTL(diff)):('Kuruş farkı: '+(diff>0?'+':'')+fmtTL(diff)))+'</span>';
+    }
+    html+='<div class="bill-check"><span>Toplam tahsilat: '+fmtTL(totalCollected)+' ✓</span>'+diffTxt+'</div>';
+  }
+
+  html+='</div>';
+  out.innerHTML=html;
+}
+
+$('pay').onclick=function(){computeBill(true)};
+$('kMinus').onclick=function(){
+  sfx('click');
+  billCfg.kManual=true;
+  var curK=parseInt(String($('k').value).replace(/[^0-9]/g,''),10)||billCfg.k||1;
+  billCfg.k=Math.max(1,curK-1);
+  $('k').value=billCfg.k;
+  save();
+  if(lastBill)computeBill(false);
+};
+$('kPlus').onclick=function(){
+  sfx('click');
+  billCfg.kManual=true;
+  var maxK=Math.max(1,players.length||20);
+  var curK=parseInt(String($('k').value).replace(/[^0-9]/g,''),10)||billCfg.k||1;
+  billCfg.k=Math.min(maxK,curK+1);
+  $('k').value=billCfg.k;
+  save();
+  if(lastBill)computeBill(false);
+};
+$('k').oninput=function(){
+  billCfg.kManual=true;
+  var v=parseInt(String($('k').value).replace(/[^0-9]/g,''),10);
+  if(!isNaN(v)&&v>=1){billCfg.k=Math.min(Math.max(1,players.length||20),v);save();if(lastBill)computeBill(false)}
+};
+$('billAmt').oninput=function(){
+  billCfg.amtStr=$('billAmt').value;
+  save();
+  if(lastBill)computeBill(false);
+};
+$('billAmt').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();computeBill(true)}};
+document.querySelectorAll('.rpill').forEach(function(btn){
+  btn.onclick=function(){
+    sfx('click');
+    billCfg.roundStep=parseInt(btn.getAttribute('data-round'),10)||0;
+    document.querySelectorAll('.rpill').forEach(function(b){b.classList.toggle('on',b===btn)});
+    save();
+    if(lastBill)computeBill(false);
+  };
+});
+
+/* =========================================================
+   WHATSAPP METİN RAPORU + CS 1.6 TAB PNG SKOR KARTI
+   ========================================================= */
 function padR(s,w){s=String(s);while(s.length<w)s+=' ';return s}
 function padL(s,w){s=String(s);while(s.length<w)s=' '+s;return s}
+function getPlayedMapsSummary(){
+  if(!rounds.length)return mapCfg.current;
+  var seen={},list=[];
+  rounds.forEach(function(r){var m=r.map||'fy_snow';if(!seen[m]){seen[m]=1;list.push(m)}});
+  return list.length<=3?list.join(', '):(list.slice(0,2).join(', ')+' +'+(list.length-2));
+}
+
 function buildSummary(){
   var d=new Date(),ds=d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
   var order=sortedPlayers();
@@ -872,47 +2142,238 @@ function buildSummary(){
 
   var lines=[
     '*COUNTER-STRIKE 1.6 | SALI OPERASYONU*',
-    '_Harita: fy_snow  •  Tarih: '+ds+'_'
+    '_Harita: '+getPlayedMapsSummary()+'  •  Tarih: '+ds+'_'
   ];
   if(rounds.length){
     lines.push('_Skorboard: '+rounds.length+' Maç  |  Terörist '+tw+' - '+cw+' Anti-Terör_');
   }
 
   var nameW=6;
-  order.forEach(function(o){var len=Math.min(14,o.n.length);if(len>nameW)nameW=len});
-  var sep='';while(sep.length<nameW+12)sep+='─';
+  order.forEach(function(o){var len=Math.min(13,o.n.length);if(len>nameW)nameW=len});
+  var sep='';while(sep.length<nameW+19)sep+='─';
 
   lines.push('','*PUAN DURUMU*','```');
-  lines.push('#  '+padR('Oyuncu',nameW)+'  G  Puan');
+  lines.push('#  '+padR('Oyuncu',nameW)+'  O  G  M  Puan');
   lines.push(sep);
-  order.forEach(function(o,idx){
-    var nm=o.n.length>14?o.n.slice(0,13)+'.':o.n;
-    lines.push(padR(idx+1,2)+' '+padR(nm,nameW)+'  '+padL(o.w,1)+'  '+padL(o.p+'p',4));
+  order.forEach(function(o){
+    var nm=o.n.length>13?o.n.slice(0,12)+'.':o.n;
+    lines.push(padR(o.rank,2)+' '+padR(nm,nameW)+' '+padL(o.o,2)+' '+padL(o.w,2)+' '+padL(o.m,2)+' '+padL(o.p+'p',5));
   });
   lines.push('```');
 
-  if(order.length&&order[0].p>0){
+  var aw=computeNightAwards(order);
+  if(aw){
+    if(aw.leaders.length)lines.push('*Gecenin Lideri:* '+aw.leaders.join(', ')+' ('+aw.topPts+'p)');
+    if(aw.topStreak)lines.push('*En Uzun Seri:* '+aw.topStreak.n+' ('+aw.topStreak.maxW+'G üst üste)');
+    if(aw.bestDuo)lines.push('*Rüya İkili:* '+aw.bestDuo.names+' ('+aw.bestDuo.g+'/'+aw.bestDuo.o+'G)');
+  }else if(order.length&&order[0].p>0){
     var leaders=order.filter(function(o){return o.p===order[0].p}).map(function(o){return o.n});
     lines.push('*Gecenin Lideri:* '+leaders.join(', ')+' ('+order[0].p+'p)');
   }
 
   if(lastBill){
-    lines.push('','*HESAP DAĞILIMI ('+lastBill.k+' Pay'+(lastBill.amt?' | '+fmtTL(lastBill.amt):'')+')*');
+    lines.push('','*HESAP DAĞILIMI ('+lastBill.k+' Pay'+(lastBill.amt?' | Toplam: '+fmtTL(lastBill.amt):'')+')*');
     if(lastBill.fullList.length){
-      var fp=fmtPct(1/lastBill.k)+(lastBill.amt?' | '+fmtTL(lastBill.amt/lastBill.k):'');
-      lines.push('▸ Tam Pay ('+fp+'): '+lastBill.fullList.map(function(x){return x.n+' ('+x.p+'p)'}).join(', '));
+      var fInfo=(lastBill.amt?fmtTL(lastBill.fullTL)+' — ':'')+'Toplamın '+fmtPct(lastBill.fullRatio)+'’i';
+      lines.push('▸ Tam Pay ('+fInfo+'): '+lastBill.fullList.map(function(x){return x.n+' ('+x.p+'p)'}).join(', '));
     }
     if(lastBill.splitList.length){
-      var sr=lastBill.rem/(lastBill.splitList.length*lastBill.k);
-      var sp=fmtPct(sr)+(lastBill.amt?' | '+fmtTL(lastBill.amt*sr):'');
-      lines.push('▸ Bölüşenler ('+lastBill.splitNum+'/'+lastBill.splitDen+' Pay | '+sp+'): '+lastBill.splitList.map(function(x){return x.n+' ('+x.p+'p)'}).join(', '));
+      var sInfo=(lastBill.amt?fmtTL(lastBill.splitTL)+' — ':'')+lastBill.splitNum+'/'+lastBill.splitDen+' Pay, toplamın '+fmtPct(lastBill.splitRatio)+'’i';
+      lines.push('▸ Ortak Pay ('+sInfo+'): '+lastBill.splitList.map(function(x){return x.n+' ('+x.p+'p)'}).join(', '));
     }
   }
   return lines.join('\n');
 }
+
+/* CS 1.6 TAB Skorboard PNG Oluşturucu */
+function buildScoreboardCanvas(){
+  var order=sortedPlayers();
+  var aw=computeNightAwards(order);
+  var d=new Date(),ds=d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
+  var tw=0,cw=0;
+  for(var i=0;i<rounds.length;i++){if(rounds[i].s==='T')tw++;else if(rounds[i].s==='CT')cw++}
+
+  var W=1080,pad=44,rowH=56;
+  var awardsList=[];
+  if(aw){
+    if(aw.leaders.length){
+      var ldrTxt=aw.leaders.length<=2?aw.leaders.join(', '):(aw.leaders.slice(0,2).join(', ')+' +'+(aw.leaders.length-2)+' kişi');
+      awardsList.push({k:'GECENİN LİDERİ',v:ldrTxt,s:aw.topPts+'p'});
+    }
+    if(aw.topStreak)awardsList.push({k:'EN UZUN SERİ',v:aw.topStreak.n,s:aw.topStreak.maxW+'G üst üste'});
+    if(aw.bestDuo)awardsList.push({k:'RÜYA İKİLİ',v:aw.bestDuo.names,s:aw.bestDuo.g+'/'+aw.bestDuo.o+'G'});
+    if(aw.worstDuo)awardsList.push({k:'KARA KEDİ İKİLİSİ',v:aw.worstDuo.names,s:aw.worstDuo.l+'/'+aw.worstDuo.o+'M'});
+  }
+  var billItems=[];
+  if(lastBill){
+    lastBill.fullList.forEach(function(x){
+      billItems.push({n:x.n,meta:x.p+'p • 1 Tam Pay',val:lastBill.amt?fmtTL(lastBill.fullTL):fmtPct(lastBill.fullRatio),sub:lastBill.amt?fmtPct(lastBill.fullRatio):'',cls:'full'});
+    });
+    lastBill.splitList.forEach(function(x){
+      billItems.push({n:x.n,meta:x.p+'p • '+lastBill.splitNum+'/'+lastBill.splitDen+' Pay',val:lastBill.amt?fmtTL(lastBill.splitTL):fmtPct(lastBill.splitRatio),sub:lastBill.amt?fmtPct(lastBill.splitRatio):'',cls:'split'});
+    });
+  }
+
+  var H=180+52+(Math.max(1,order.length)*rowH)+26;
+  if(awardsList.length)H+=34+Math.ceil(awardsList.length/2)*78+16;
+  if(billItems.length)H+=34+(billItems.length*56+12)+22;
+  H+=54;
+
+  var cv=document.createElement('canvas');
+  cv.width=W;cv.height=H;
+  var ctx=cv.getContext('2d');
+
+  function bevelBox(x,y,w,h,fill,inset){
+    ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);
+    ctx.lineWidth=2;
+    ctx.strokeStyle=inset?'#1f231a':'#8c9284';
+    ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();
+    ctx.strokeStyle=inset?'#8c9284':'#1f231a';
+    ctx.beginPath();ctx.moveTo(x+w,y);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.stroke();
+  }
+
+  /* Outer bg */
+  ctx.fillStyle='#1d2118';ctx.fillRect(0,0,W,H);
+  bevelBox(18,18,W-36,H-36,'#4a5942',false);
+
+  /* Header */
+  var y=56;
+  ctx.strokeStyle='#c4b550';ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(pad+18,y+12,15,0,Math.PI*2);ctx.stroke();
+  ctx.strokeStyle='#9ce06c';
+  ctx.beginPath();
+  ctx.moveTo(pad+18,y-8);ctx.lineTo(pad+18,y+3);
+  ctx.moveTo(pad+18,y+21);ctx.lineTo(pad+18,y+32);
+  ctx.moveTo(pad-2,y+12);ctx.lineTo(pad+9,y+12);
+  ctx.moveTo(pad+27,y+12);ctx.lineTo(pad+38,y+12);
+  ctx.stroke();
+
+  ctx.fillStyle='#ffffff';
+  ctx.font='bold 34px Tahoma,Verdana,sans-serif';
+  ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.fillText('COUNTER-STRIKE 1.6 — SALI OPERASYONU',pad+52,y+13);
+
+  y+=54;
+  bevelBox(pad,y,W-pad*2,48,'#23281e',true);
+  ctx.font='bold 21px Consolas,monospace';
+  ctx.fillStyle='#9ce06c';
+  ctx.fillText('MAP: '+getPlayedMapsSummary(),pad+18,y+25);
+  ctx.textAlign='right';
+  ctx.fillStyle='#c4b550';
+  var metaTxt=ds+(rounds.length?('  |  '+rounds.length+' MAÇ  |  T '+tw+' - '+cw+' CT'):'');
+  ctx.fillText(metaTxt,W-pad-18,y+25);
+
+  /* Scoreboard Table */
+  y+=70;
+  var tblH=52+Math.max(1,order.length)*rowH;
+  bevelBox(pad,y,W-pad*2,tblH,'#353d2f',true);
+  ctx.fillStyle='#262c21';ctx.fillRect(pad+2,y+2,W-pad*2-4,48);
+
+  var colX={rk:pad+22,nm:pad+92,o:W-pad-330,g:W-pad-255,m:W-pad-185,stk:W-pad-115,p:W-pad-24};
+  ctx.font='bold 20px Consolas,monospace';ctx.fillStyle='#c4b550';
+  ctx.textAlign='left';ctx.fillText('#',colX.rk,y+27);ctx.fillText('OYUNCU',colX.nm,y+27);
+  ctx.textAlign='right';
+  ctx.fillText('O',colX.o,y+27);ctx.fillText('G',colX.g,y+27);ctx.fillText('M',colX.m,y+27);ctx.fillText('SERİ',colX.stk,y+27);ctx.fillText('PUAN',colX.p,y+27);
+
+  var topPts=order.length?order[0].p:0;
+  var ry=y+52;
+  order.forEach(function(o,idx){
+    var isTop=topPts>0&&o.p===topPts;
+    if(isTop){ctx.fillStyle='rgba(196,181,80,0.13)';ctx.fillRect(pad+2,ry,W-pad*2-4,rowH)}
+    else if(idx%2===1){ctx.fillStyle='rgba(0,0,0,0.14)';ctx.fillRect(pad+2,ry,W-pad*2-4,rowH)}
+    ctx.fillStyle='#23281e';ctx.fillRect(pad+2,ry+rowH-1,W-pad*2-4,1);
+
+    var midY=ry+rowH/2+1;
+    ctx.textAlign='left';
+    ctx.font='bold 22px Consolas,monospace';
+    ctx.fillStyle=isTop?'#c4b550':'#c2cbb9';
+    ctx.fillText('#'+o.rank,colX.rk,midY);
+
+    ctx.font='bold 25px Tahoma,Verdana,sans-serif';
+    ctx.fillStyle='#ffffff';
+    var dispN=o.n.length>18?o.n.slice(0,17)+'…':o.n;
+    ctx.fillText(dispN,colX.nm,midY);
+
+    ctx.textAlign='right';
+    ctx.font='22px Consolas,monospace';
+    ctx.fillStyle='#c2cbb9';ctx.fillText(String(o.o),colX.o,midY);
+    ctx.fillStyle='#9ce06c';ctx.font='bold 22px Consolas,monospace';ctx.fillText(String(o.w),colX.g,midY);
+    ctx.fillStyle='#e89999';ctx.font='22px Consolas,monospace';ctx.fillText(String(o.m),colX.m,midY);
+
+    if(o.stk>=2){ctx.fillStyle='#9ce06c';ctx.font='bold 20px Consolas,monospace';ctx.fillText('+'+o.stk+'G',colX.stk,midY)}
+    else if(o.stk<=-2){ctx.fillStyle='#ff7070';ctx.font='bold 20px Consolas,monospace';ctx.fillText((-o.stk)+'M',colX.stk,midY)}
+    else{ctx.fillStyle='#7e8876';ctx.fillText('—',colX.stk,midY)}
+
+    ctx.fillStyle='#c4b550';ctx.font='bold 28px Consolas,monospace';
+    ctx.fillText(String(o.p),colX.p,midY);
+    ry+=rowH;
+  });
+
+  y+=tblH+26;
+
+  /* Awards Section */
+  if(awardsList.length){
+    ctx.textAlign='left';ctx.font='bold 22px Tahoma,sans-serif';ctx.fillStyle='#c4b550';
+    ctx.fillText('GECENİN ÖDÜLLERİ',pad,y+14);
+    y+=34;
+    var boxW=(W-pad*2-16)/2;
+    awardsList.forEach(function(item,idx){
+      var cx=pad+(idx%2)*(boxW+16),cy=y+Math.floor(idx/2)*78;
+      bevelBox(cx,cy,boxW,66,'#353d2f',true);
+      ctx.textAlign='left';
+      ctx.font='bold 15px Consolas,monospace';ctx.fillStyle='#c2cbb9';
+      ctx.fillText(item.k,cx+14,cy+22);
+      ctx.font='bold 21px Tahoma,sans-serif';ctx.fillStyle='#ffffff';
+      var valStr=item.v+' ('+item.s+')';
+      if(valStr.length>30)valStr=valStr.slice(0,29)+'…';
+      ctx.fillText(valStr,cx+14,cy+47);
+    });
+    y+=Math.ceil(awardsList.length/2)*78+16;
+  }
+
+  /* Bill Section */
+  if(billItems.length){
+    ctx.textAlign='left';ctx.font='bold 22px Tahoma,sans-serif';ctx.fillStyle='#c4b550';
+    ctx.fillText('HESAP DAĞILIMI',pad,y+14);
+    if(lastBill.amt){
+      ctx.textAlign='right';ctx.font='bold 22px Consolas,monospace';ctx.fillStyle='#9ce06c';
+      ctx.fillText('TOPLAM: '+fmtTL(lastBill.amt)+' ('+lastBill.k+' PAY)',W-pad,y+14);
+    }
+    y+=34;
+    var bh=billItems.length*56+12;
+    bevelBox(pad,y,W-pad*2,bh,'#353d2f',true);
+    var by=y+6;
+    billItems.forEach(function(bi,idx){
+      if(idx%2===1){ctx.fillStyle='rgba(0,0,0,0.14)';ctx.fillRect(pad+2,by,W-pad*2-4,56)}
+      ctx.textAlign='left';
+      ctx.font='bold 23px Tahoma,sans-serif';ctx.fillStyle='#ffffff';
+      ctx.fillText(bi.n,pad+20,by+22);
+      ctx.font='17px Consolas,monospace';ctx.fillStyle='#c2cbb9';
+      ctx.fillText(bi.meta,pad+20,by+44);
+
+      ctx.textAlign='right';
+      ctx.font='bold 26px Consolas,monospace';
+      ctx.fillStyle=bi.cls==='full'?'#ff8e8e':'#ffae42';
+      ctx.fillText(bi.val,W-pad-20,by+24);
+      if(bi.sub){
+        ctx.font='16px Consolas,monospace';ctx.fillStyle='#c2cbb9';
+        ctx.fillText('Toplamın '+bi.sub+'’i',W-pad-20,by+44);
+      }
+      by+=56;
+    });
+    y+=bh+22;
+  }
+
+  /* Footer */
+  ctx.textAlign='center';ctx.font='17px Consolas,monospace';ctx.fillStyle='#aeb9a4';
+  ctx.fillText('CS 1.6 SALI OPERASYONU  •  altunenes10.github.io/kura',W/2,H-40);
+
+  return cv;
+}
+
 function flashShare(msg){
   var el=$('shareMsg');el.textContent=msg;
-  setTimeout(function(){if(el.textContent===msg)el.textContent=''},2800);
+  setTimeout(function(){if(el.textContent===msg)el.textContent=''},3000);
 }
 $('wpBtn').onclick=function(){
   if(!players.length)return;
@@ -921,6 +2382,39 @@ $('wpBtn').onclick=function(){
   var w=window.open(url,'_blank');
   if(w){try{w.opener=null}catch(e){}}else{window.location.href=url}
   logRadio('[RADIO]','Salı gecesi raporu WhatsApp için hazırlandı.');
+};
+$('pngBtn').onclick=function(){
+  if(!players.length)return;
+  sfx('click');
+  var cv=buildScoreboardCanvas();
+  var ds=new Date().toISOString().slice(0,10);
+  var fname='cs16-sali-operasyonu-'+ds+'.png';
+  function downloadBlob(blob){
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=fname;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url)},2000);
+    flashShare('Skor kartı PNG olarak indirildi!');
+    logRadio('[RADIO]','CS 1.6 TAB skor kartı indirildi.');
+  }
+  cv.toBlob(function(blob){
+    if(!blob){flashShare('PNG oluşturulamadı.');return}
+    try{
+      var file=new File([blob],fname,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:'CS 1.6 Salı Operasyonu',text:'Gecenin skor kartı'}).then(function(){
+          flashShare('Skor kartı paylaşıldı!');
+          logRadio('[RADIO]','Skor kartı paylaşıldı.');
+        }).catch(function(err){
+          if(err&&err.name==='AbortError')return;
+          downloadBlob(blob);
+        });
+        return;
+      }
+    }catch(e){}
+    downloadBlob(blob);
+  },'image/png');
 };
 $('copyBtn').onclick=function(){
   if(!players.length)return;
@@ -969,6 +2463,13 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   });
 }
 
+/* Başlangıç Durumunu Geri Yükle */
+$('billAmt').value=billCfg.amtStr||'';
+document.querySelectorAll('.rpill').forEach(function(b){
+  b.classList.toggle('on',(parseInt(b.getAttribute('data-round'),10)||0)===billCfg.roundStep);
+});
+syncSmartK();
+if(cur){show(true)}
 render();
 })();
 </script>
