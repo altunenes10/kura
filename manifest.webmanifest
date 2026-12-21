@@ -1,7 +1,7 @@
 {
-  "name": "Counter-Strike 1.6 — Salı Operasyonu",
-  "short_name": "CS 1.6 Kura",
-  "description": "Salı akşamı CS 1.6 takım kurası, harita çarkı, seri-skor tablosu ve hesap bölüşüm aracı.",
+  "name": "C.S. 1.6",
+  "short_name": "C.S. 1.6",
+  "description": "C.S. 1.6 takım kurası, harita çarkı, seri-skor tablosu ve hesap bölüşüm aracı.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
