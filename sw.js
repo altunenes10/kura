@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cs16-kura-v3';
+const CACHE_NAME = 'cs16-kura-v4';
 const CORE_ASSETS = [
   './',
   './index.html',

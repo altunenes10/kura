@@ -471,8 +471,24 @@ ul.sb-list li .pt{
   color:var(--rad);
   text-align:center;
   min-height:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex-wrap:wrap;
 }
 .wheel-result b{color:var(--accent)}
+.map-kind{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 6px;
+  font:700 11px/1.2 Consolas,monospace,Tahoma;
+  border:1px solid var(--border-dark);
+  letter-spacing:.03em;
+}
+.map-kind.fy{background:#293c23;color:var(--rad);border-color:#5b8f42}
+.map-kind.de{background:#3d3526;color:var(--t);border-color:#9e7736}
+.map-kind.cs{background:#283644;color:var(--ct);border-color:#4c7a9e}
 .wheel-controls{
   display:flex;
   gap:8px;
@@ -801,15 +817,15 @@ ul.sb-list li .pt{
       </button>
       <div class="wheel-panel" id="wheelPanel" hidden>
         <div class="wheel-tabs">
-          <button type="button" class="cs-btn wtab on" id="tabNoBomb" data-cat="nobomb">Bombasız (10)</button>
-          <button type="button" class="cs-btn wtab" id="tabClassic" data-cat="classic">Diğer Haritalar (5)</button>
+          <button type="button" class="cs-btn wtab on" id="tab4v4" data-cat="fy4v4">4v4 • FY (8)</button>
+          <button type="button" class="cs-btn wtab" id="tab5v5" data-cat="mix5v5">5v5 • DE / CS (10)</button>
         </div>
         <div class="wheel-stage">
           <div class="wheel-canvas-wrap">
             <div class="wheel-pointer" aria-hidden="true"></div>
             <canvas id="wheelCanvas" width="560" height="560"></canvas>
           </div>
-          <div class="wheel-result" id="wheelResult">Aktif harita: <b>fy_snow</b></div>
+          <div class="wheel-result" id="wheelResult">Aktif harita: <b>fy_snow</b> <span class="map-kind fy">FY • Silahlar Yerde</span></div>
           <div class="wheel-controls">
             <button type="button" class="cs-btn wheel-spin-btn" id="spinBtn">Çarkı Çevir</button>
             <button type="button" class="cs-btn ghost" id="resetMapBtn" title="Varsayılan fy_snow haritasına dön">fy_snow</button>
@@ -871,12 +887,13 @@ ul.sb-list li .pt{
 <script>
 (function(){
 var MAP_POOLS={
-  nobomb:[
-    'fy_snow','fy_iceworld','fy_pool_day','fy_buzzkill','fy_iceworld2k',
-    'aim_map','aim_headshot','aim_ak-colt','awp_india','aim_crazyjump'
+  fy4v4:[
+    'fy_snow','fy_iceworld','fy_pool_day','fy_buzzkill',
+    'fy_iceworld2k','fy_snow2','fy_dinoiceworld','fy_bloodstrike'
   ],
-  classic:[
-    'cs_assault','de_dust2','de_inferno','de_nuke','cs_italy'
+  mix5v5:[
+    'cs_italy','de_dust2','cs_office','cs_militia','cs_havana',
+    'de_inferno','cs_747','de_rats','cs_mansion','cs_estate'
   ]
 };
 var WHEEL_COLORS=['#3c4b34','#53634a','#2f3a29','#5c5230','#354653','#4c5942','#463b2b','#304237','#58654d','#3f4a3c'];
@@ -885,7 +902,8 @@ var players=[],rounds=[],savedCrew=[],timers=[],cur=null,done=true;
 var last='',sel=-1,soundOn=true,actx=null,lastBill=null;
 var rt=null,ct=null,ut=null,dt=null,dtAt=0,delIdx=-1,delTimer=null,delMatchTimer=null,delMatchIdx=-1,crewDelTimer=null;
 var billCfg={k:4,kManual:false,amtStr:'',roundStep:0};
-var mapCfg={current:'fy_snow',cat:'nobomb',noRepeat:false,used:[]};
+var mapCfg={current:'fy_snow',cat:'fy4v4',noRepeat:false,used:[]};
+var catManual=false;
 var wheelOpen=false,wheelAngle=0,wheelSpinning=false,wheelRaf=null;
 
 var WARN_MSG='Önceki maç için kazanan işaretlenmedi! Yine de çekmek için tekrar bas.';
@@ -918,7 +936,8 @@ try{
   var mc=JSON.parse(localStorage.getItem('cs-map-cfg')||'null');
   if(mc&&typeof mc==='object'){
     if(typeof mc.current==='string'&&mc.current.trim())mapCfg.current=mc.current.trim();
-    if(mc.cat==='nobomb'||mc.cat==='classic')mapCfg.cat=mc.cat;
+    if(mc.cat==='fy4v4'||mc.cat==='nobomb')mapCfg.cat='fy4v4';
+    else if(mc.cat==='mix5v5'||mc.cat==='classic')mapCfg.cat='mix5v5';
     mapCfg.noRepeat=!!mc.noRepeat;
     if(Array.isArray(mc.used))mapCfg.used=mc.used.filter(function(x){return typeof x==='string'});
   }
@@ -1235,6 +1254,15 @@ function syncSmartK(){
   $('k').value=billCfg.k;
 }
 
+function syncSmartMapCat(){
+  if(catManual||wheelSpinning||players.length<2)return;
+  var nextCat=players.length>=9?'mix5v5':'fy4v4';
+  if(mapCfg.cat!==nextCat){
+    mapCfg.cat=nextCat;
+    if(wheelOpen)renderWheelUI();
+  }
+}
+
 function renderCrewBar(){
   var bar=$('crewBar');
   var hasCrew=savedCrew.length>0;
@@ -1270,6 +1298,7 @@ function renderCrewBar(){
     if(cur&&!done){resetBoard();$('info').textContent='Sabit ekip yüklendi, kurayı çekebilirsiniz.'}
     else{$('info').textContent='Sabit ekip yüklendi ('+added.length+' oyuncu eklendi).'}
     syncSmartK();
+    syncSmartMapCat();
     if(lastBill)computeBill(false);
     save();render();
     logRadio('[CREW]','Sabit ekip yüklendi ('+players.length+' oyuncu).');
@@ -1435,6 +1464,7 @@ function add(){
   if(cur&&!done){resetBoard();$('info').textContent='Kadro güncellendi, yeni kura çekebilirsiniz.'}
   else{$('info').textContent=skippedDup?(skippedDup+' mükerrer isim atlandı.'):hitLimit?'20 kişi sınırına ulaşıldı.':'';}
   syncSmartK();
+  syncSmartMapCat();
   if(lastBill)computeBill(false);
   save();render();
   logRadio('[SERVER]',added.join(', ')+' connected ('+players.length+'/20)');
@@ -1469,6 +1499,7 @@ $('list').onclick=function(e){
     if(!stillIn)resetBoard();
   }
   syncSmartK();
+  syncSmartMapCat();
   if(lastBill){if(players.length>=2&&rounds.length)computeBill(false);else{lastBill=null;$('billOut').innerHTML=''}}
   save();render();
   if(gone)logRadio('[SERVER]',gone+' disconnected');
@@ -1479,7 +1510,7 @@ $('clear').onclick=function(){
   if(!ct){sfx('warn');b.textContent='Emin misin? Tekrar bas';ct=setTimeout(function(){b.textContent='Listeyi temizle';ct=null},3000);return}
   sfx('click');clearTimeout(ct);ct=null;b.textContent='Listeyi temizle';
   players=[];rounds=[];sel=-1;last='';lastBill=null;delIdx=-1;delMatchIdx=-1;
-  billCfg.kManual=false;
+  billCfg.kManual=false;catManual=false;
   resetBoard();
   save();render();
   $('billOut').innerHTML='';$('info').textContent='';$('shareMsg').textContent='';
@@ -1768,9 +1799,21 @@ $('reset').onclick=function(){
 };
 
 /* =========================================================
-   İSTEĞE BAĞLI HARİTA ÇARKI (10 BOMBASIZ + 5 DİĞER HARİTA)
+   İSTEĞE BAĞLI HARİTA ÇARKI (4v4 FY + 5v5 DE / CS)
    ========================================================= */
-function getCurrentPool(){return MAP_POOLS[mapCfg.cat]||MAP_POOLS.nobomb}
+function getMapModeInfo(mp){
+  var low=String(mp||'').toLowerCase();
+  if(low.indexOf('de_')===0)return{cls:'de',tag:'DE',label:'Bombalı'};
+  if(low.indexOf('cs_')===0)return{cls:'cs',tag:'CS',label:'Rehine'};
+  if(low.indexOf('fy_')===0)return{cls:'fy',tag:'FY',label:'Silahlar Yerde'};
+  return null;
+}
+function formatWheelResult(mp){
+  var info=getMapModeInfo(mp);
+  var badge=info?' <span class="map-kind '+info.cls+'">'+info.tag+' • '+info.label+'</span>':'';
+  return 'Aktif harita: <b>'+esc(mp)+'</b>'+badge;
+}
+function getCurrentPool(){return MAP_POOLS[mapCfg.cat]||MAP_POOLS.fy4v4}
 function getEligibleMaps(){
   var pool=getCurrentPool();
   if(!mapCfg.noRepeat)return pool.slice();
@@ -1782,7 +1825,7 @@ function setActiveMap(mp,announce){
   if(cur&&!done)cur.map=mp;
   $('mapBadgeName').textContent=mp;
   $('teamMode').textContent=getModeText();
-  $('wheelResult').innerHTML='Aktif harita: <b>'+esc(mp)+'</b>';
+  $('wheelResult').innerHTML=formatWheelResult(mp);
   save();
   renderWheelChips();
   if(announce)logRadio('[MAP]','changelevel '+mp);
@@ -1815,8 +1858,8 @@ function drawWheelCanvas(){
     ctx.textAlign='right';
     ctx.textBaseline='middle';
     ctx.fillStyle=isUsed?'#737c6b':(isCur?'#ffdf73':'#eef1e8');
-    ctx.font=(n>6?'bold 21px':'bold 24px')+' Consolas,monospace,Tahoma';
-    ctx.fillText(pool[i],rad-22,0);
+    ctx.font=(n>8?'bold 21px':'bold 22px')+' Consolas,monospace,Tahoma';
+    ctx.fillText(pool[i],rad-20,0,rad-58);
     ctx.restore();
   }
 
@@ -1834,17 +1877,19 @@ function renderWheelChips(){
   var pool=getCurrentPool();
   $('mapChips').innerHTML=pool.map(function(m){
     var isA=m===mapCfg.current,isU=mapCfg.noRepeat&&mapCfg.used.indexOf(m)>-1;
-    return '<button type="button" class="cs-btn mchip'+(isA?' active':'')+(isU?' used':'')+'" data-map="'+esc(m)+'">'+esc(m)+'</button>';
+    var info=getMapModeInfo(m);
+    var ttl=info?(m+' — '+info.label+' ('+info.tag+')'):m;
+    return '<button type="button" class="cs-btn mchip'+(isA?' active':'')+(isU?' used':'')+'" data-map="'+esc(m)+'" title="'+esc(ttl)+'">'+esc(m)+'</button>';
   }).join('');
   var usedInCat=pool.filter(function(m){return mapCfg.used.indexOf(m)>-1}).length;
   $('clearUsedMaps').hidden=!(mapCfg.noRepeat&&usedInCat>0);
 }
 
 function renderWheelUI(){
-  $('tabNoBomb').classList.toggle('on',mapCfg.cat==='nobomb');
-  $('tabClassic').classList.toggle('on',mapCfg.cat==='classic');
+  $('tab4v4').classList.toggle('on',mapCfg.cat==='fy4v4');
+  $('tab5v5').classList.toggle('on',mapCfg.cat==='mix5v5');
   $('noRepeatMap').checked=mapCfg.noRepeat;
-  $('wheelResult').innerHTML='Aktif harita: <b>'+esc(mapCfg.current)+'</b>';
+  $('wheelResult').innerHTML=formatWheelResult(mapCfg.current);
   renderWheelChips();
   drawWheelCanvas();
 }
@@ -1864,13 +1909,13 @@ $('mapBadge').onclick=function(){
   toggleWheel(true);
   $('wheelToggle').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
-$('tabNoBomb').onclick=function(){
+$('tab4v4').onclick=function(){
   if(wheelSpinning)return;
-  sfx('click');mapCfg.cat='nobomb';save();renderWheelUI();
+  sfx('click');catManual=true;mapCfg.cat='fy4v4';save();renderWheelUI();
 };
-$('tabClassic').onclick=function(){
+$('tab5v5').onclick=function(){
   if(wheelSpinning)return;
-  sfx('click');mapCfg.cat='classic';save();renderWheelUI();
+  sfx('click');catManual=true;mapCfg.cat='mix5v5';save();renderWheelUI();
 };
 $('noRepeatMap').onchange=function(){
   mapCfg.noRepeat=$('noRepeatMap').checked;save();renderWheelUI();
